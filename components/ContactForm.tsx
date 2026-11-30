@@ -6,7 +6,7 @@ import { FieldShell, inputClass } from "@/components/forms/Field";
 import { useFormSubmit } from "@/components/forms/useFormSubmit";
 import { track } from "@/lib/analytics/track";
 import {
-  NEED_OPTIONS,
+  PAIN_OPTIONS,
   validateContact,
   type ContactInput,
   type Errors,
@@ -15,10 +15,10 @@ import {
 
 type Field = keyof ContactInput;
 
-const FIELD_ORDER: Field[] = ["name", "email", "need", "message"];
-const EMPTY: ContactInput = { name: "", email: "", need: "", message: "" };
+const FIELD_ORDER: Field[] = ["name", "email", "company", "pain", "message"];
+const EMPTY: ContactInput = { name: "", email: "", company: "", pain: "", message: "", need: "" };
 
-/** `defaultNeed` preselecciona "¿Qué querés resolver?" (lo usan las landings). */
+/** `defaultNeed` identifica la landing de origen (viaja como dato, no se muestra). */
 export default function ContactForm({ defaultNeed }: { defaultNeed?: Need } = {}) {
   const { dict, locale } = useLanguage();
   const f = dict.contact.form;
@@ -27,7 +27,8 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: Need } = {}
   const [errors, setErrors] = useState<Errors<ContactInput>>({});
   const [website, setWebsite] = useState("");
   const { status, serverErrors, submit } = useFormSubmit<Errors<ContactInput>>("/api/contact", {
-    onSuccess: (payload) => track({ name: "form_submit", need: String(payload.need ?? "") }),
+    onSuccess: (payload) =>
+      track({ name: "form_submit", need: String(payload.need || payload.pain || "") }),
   });
   const successRef = useRef<HTMLDivElement>(null);
 
@@ -135,33 +136,39 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: Need } = {}
         />
       </FieldShell>
 
-      <FieldShell id="contact-need" label={f.fields.need} error={errorText("need")}>
+      <FieldShell id="contact-company" label={f.fields.company} hint={f.optional} error={errorText("company")}>
+        <input
+          {...a11y("company")}
+          type="text"
+          autoComplete="organization"
+          value={values.company}
+          onChange={(e) => update("company", e.target.value)}
+          className={inputClass(Boolean(errors.company))}
+        />
+      </FieldShell>
+
+      <FieldShell id="contact-pain" label={f.fields.pain} error={errorText("pain")}>
         <select
-          {...a11y("need")}
-          value={values.need}
-          onChange={(e) => update("need", e.target.value)}
-          className={inputClass(Boolean(errors.need))}
+          {...a11y("pain")}
+          value={values.pain}
+          onChange={(e) => update("pain", e.target.value)}
+          className={inputClass(Boolean(errors.pain))}
         >
           <option value="" disabled>
-            {f.needPlaceholder}
+            {f.painPlaceholder}
           </option>
-          {NEED_OPTIONS.map((option) => (
+          {PAIN_OPTIONS.map((option) => (
             <option key={option} value={option}>
-              {f.needOptions[option]}
+              {f.painOptions[option]}
             </option>
           ))}
         </select>
       </FieldShell>
 
-      <FieldShell
-        id="contact-message"
-        label={f.fields.message}
-        hint={f.optional}
-        error={errorText("message")}
-      >
+      <FieldShell id="contact-message" label={f.fields.message} error={errorText("message")}>
         <textarea
           {...a11y("message")}
-          rows={4}
+          rows={5}
           value={values.message}
           onChange={(e) => update("message", e.target.value)}
           className={inputClass(Boolean(errors.message))}
@@ -191,7 +198,7 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: Need } = {}
       <button
         type="submit"
         disabled={sending}
-        className="inline-flex w-full items-center justify-center rounded-full bg-cyan px-7 py-3.5 text-sm font-semibold text-ink-dark transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+        className="inline-flex w-full items-center justify-center rounded-full bg-cyan px-7 py-3.5 text-sm font-semibold text-ink-dark transition-transform hover:bg-cyan-ink hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
       >
         {sending ? f.sending : f.submit}
       </button>

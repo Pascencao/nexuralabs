@@ -30,14 +30,17 @@ export function checklistPdfPath(locale: Locale): string {
 }
 
 /** Etiquetas en español para los avisos internos (Pablo los lee siempre en español). */
+const PAIN_LABEL_ES: Record<string, string> = {
+  "stuck-project": "Un proyecto trabado",
+  "system-holding-back": "Un sistema que nos frena",
+  "process-not-scaling": "Un proceso que no escala",
+  "cant-execute": "Algo que no logramos ejecutar",
+  "not-sure": "Todavía no lo sabe",
+};
+
 const NEED_LABEL_ES: Record<string, string> = {
-  processes: "Ordenar procesos",
-  software: "Construir software",
-  ai: "Aplicar IA",
-  "ai-rescue": "Rescatar un proyecto de IA",
-  "rigi-supplier": "Soy proveedor del RIGI",
-  "rigi-company": "Represento una empresa del RIGI",
-  other: "Otro",
+  ai: "Landing de IA para posventa",
+  "ai-rescue": "Landing de rescate de IA",
 };
 
 const SECTOR_LABEL_ES: Record<string, string> = {
@@ -87,17 +90,18 @@ export function contactNotification(
   input: ContactInput,
   ctx: { locale: Locale; date: Date },
 ): EmailContent {
-  const need = NEED_LABEL_ES[input.need] ?? input.need;
+  const pain = PAIN_LABEL_ES[input.pain] ?? input.pain;
   const rows: Row[] = [
     ["Nombre", input.name],
     ["Email", input.email],
-    ["Quiere resolver", need],
-    ["Mensaje", input.message || "(sin mensaje)"],
-    ["Idioma", ctx.locale],
-    ["Fecha", ctx.date.toISOString()],
+    ["Empresa", input.company || "(sin empresa)"],
+    ["Dónde duele", pain],
+    ["Desafío", input.message],
   ];
+  if (input.need) rows.push(["Origen", NEED_LABEL_ES[input.need] ?? input.need]);
+  rows.push(["Idioma", ctx.locale], ["Fecha", ctx.date.toISOString()]);
   return {
-    subject: `Nuevo contacto web: ${oneLine(input.name)} (${need})`,
+    subject: `Nuevo desafío: ${oneLine(input.name)} (${pain})`,
     text: rowsToText(rows),
     html: rowsToHtml(rows),
   };

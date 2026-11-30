@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   NEED_OPTIONS,
+  PAIN_OPTIONS,
   cleanUtm,
   validateChecklist,
   validateCompanyLead,
@@ -12,30 +13,41 @@ import {
 const validContact = {
   name: "Ana Pérez",
   email: "ana@empresa.com",
-  need: "ai",
+  company: "Acme",
+  pain: "system-holding-back",
   message: "Queremos ordenar la posventa.",
 };
 
-test("NEED_OPTIONS lista las 7 opciones en orden", () => {
+test("PAIN_OPTIONS y NEED_OPTIONS listan las opciones en orden", () => {
   assert.deepEqual(
-    [...NEED_OPTIONS],
-    ["processes", "software", "ai", "ai-rescue", "rigi-supplier", "rigi-company", "other"],
+    [...PAIN_OPTIONS],
+    ["stuck-project", "system-holding-back", "process-not-scaling", "cant-execute", "not-sure"],
   );
+  assert.deepEqual([...NEED_OPTIONS], ["ai", "ai-rescue"]);
 });
 
-test("validateContact acepta datos válidos y recorta espacios", () => {
-  const result = validateContact({ ...validContact, name: "  Ana Pérez  ", message: "" });
+test("validateContact acepta datos válidos, recorta espacios y deja empresa y origen opcionales", () => {
+  const result = validateContact({ ...validContact, name: "  Ana Pérez  ", company: "" });
   assert.deepEqual(result, {
     ok: true,
-    data: { name: "Ana Pérez", email: "ana@empresa.com", need: "ai", message: "" },
+    data: {
+      name: "Ana Pérez",
+      email: "ana@empresa.com",
+      company: "",
+      pain: "system-holding-back",
+      message: "Queremos ordenar la posventa.",
+      need: "",
+    },
   });
+  const fromLanding = validateContact({ ...validContact, need: "ai-rescue" });
+  assert.equal(fromLanding.ok && fromLanding.data.need, "ai-rescue");
 });
 
 test("validateContact marca obligatorios vacíos", () => {
   const result = validateContact({});
   assert.deepEqual(result, {
     ok: false,
-    errors: { name: "required", email: "required", need: "choice" },
+    errors: { name: "required", email: "required", pain: "choice", message: "required" },
   });
 });
 
@@ -52,15 +64,21 @@ test("validateContact controla longitudes", () => {
   assert.equal(!short.ok && short.errors.name, "tooShort");
   const longName = validateContact({ ...validContact, name: "a".repeat(101) });
   assert.equal(!longName.ok && longName.errors.name, "tooLong");
+  const shortMessage = validateContact({ ...validContact, message: "ayuda" });
+  assert.equal(!shortMessage.ok && shortMessage.errors.message, "tooShort");
   const longMessage = validateContact({ ...validContact, message: "a".repeat(2001) });
   assert.equal(!longMessage.ok && longMessage.errors.message, "tooLong");
+  const longCompany = validateContact({ ...validContact, company: "a".repeat(121) });
+  assert.equal(!longCompany.ok && longCompany.errors.company, "tooLong");
   const longEmail = validateContact({ ...validContact, email: `${"a".repeat(250)}@x.com` });
   assert.equal(!longEmail.ok && longEmail.errors.email, "tooLong");
 });
 
 test("validateContact rechaza opciones desconocidas y tipos no string", () => {
-  const unknown = validateContact({ ...validContact, need: "hack" });
-  assert.equal(!unknown.ok && unknown.errors.need, "choice");
+  const unknownPain = validateContact({ ...validContact, pain: "hack" });
+  assert.equal(!unknownPain.ok && unknownPain.errors.pain, "choice");
+  const unknownNeed = validateContact({ ...validContact, need: "processes" });
+  assert.equal(!unknownNeed.ok && unknownNeed.errors.need, "choice");
   const wrongType = validateContact({ ...validContact, name: 42 });
   assert.equal(!wrongType.ok && wrongType.errors.name, "required");
 });

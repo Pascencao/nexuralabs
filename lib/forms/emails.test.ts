@@ -20,27 +20,29 @@ test("checklistPdfPath devuelve el PDF del idioma", () => {
   assert.equal(checklistPdfPath("en"), "/downloads/checklist-ia-en.pdf");
 });
 
+const contact = {
+  name: "Ana",
+  email: "ana@empresa.com",
+  company: "Acme",
+  pain: "stuck-project",
+  message: "El proyecto está trabado hace meses.",
+  need: "",
+};
+
 test("contactNotification arma asunto y cuerpo en español", () => {
-  const email = contactNotification(
-    { name: "Ana", email: "ana@empresa.com", need: "ai-rescue", message: "Hola" },
-    { locale: "en", date },
-  );
-  assert.equal(email.subject, "Nuevo contacto web: Ana (Rescatar un proyecto de IA)");
-  for (const part of ["Ana", "ana@empresa.com", "Rescatar un proyecto de IA", "Hola", "en", "2026-10-06T15:00:00.000Z"]) {
+  const email = contactNotification(contact, { locale: "en", date });
+  assert.equal(email.subject, "Nuevo desafío: Ana (Un proyecto trabado)");
+  for (const part of ["Ana", "ana@empresa.com", "Acme", "Un proyecto trabado", "El proyecto está trabado", "en", "2026-10-06T15:00:00.000Z"]) {
     assert.ok(email.text.includes(part), part);
   }
+  assert.ok(!email.text.includes("Origen"));
 });
 
-test("contactNotification indica mensaje vacío y escapa HTML", () => {
-  const empty = contactNotification(
-    { name: "Ana", email: "ana@empresa.com", need: "ai", message: "" },
-    { locale: "es", date },
-  );
-  assert.ok(empty.text.includes("(sin mensaje)"));
-  const xss = contactNotification(
-    { name: "<script>", email: "ana@empresa.com", need: "ai", message: "<b>hi</b>" },
-    { locale: "es", date },
-  );
+test("contactNotification indica empresa vacía, la landing de origen y escapa HTML", () => {
+  const fromLanding = contactNotification({ ...contact, company: "", need: "ai-rescue" }, { locale: "es", date });
+  assert.ok(fromLanding.text.includes("(sin empresa)"));
+  assert.ok(fromLanding.text.includes("Origen: Landing de rescate de IA"));
+  const xss = contactNotification({ ...contact, name: "<script>", message: "<b>hi</b>" }, { locale: "es", date });
   assert.ok(!xss.html.includes("<script>"));
   assert.ok(xss.html.includes("&lt;script&gt;"));
   assert.ok(xss.html.includes("&lt;b&gt;hi&lt;/b&gt;"));
@@ -65,11 +67,8 @@ test("checklistDelivery usa el idioma y el link al PDF", () => {
 });
 
 test("los asuntos no llevan saltos de línea ni caracteres de control", () => {
-  const contact = contactNotification(
-    { name: "Ana\r\nBcc: x@y.com\tPérez", email: "ana@empresa.com", need: "ai", message: "" },
-    { locale: "es", date },
-  );
-  assert.equal(contact.subject, "Nuevo contacto web: Ana Bcc: x@y.com Pérez (Aplicar IA)");
+  const injected = contactNotification({ ...contact, name: "Ana\r\nBcc: x@y.com\tPérez" }, { locale: "es", date });
+  assert.equal(injected.subject, "Nuevo desafío: Ana Bcc: x@y.com Pérez (Un proyecto trabado)");
   const lead = checklistNotification({ email: "ana@empresa.com", company: "Acme\nCorp" }, { locale: "es", date });
   assert.equal(lead.subject, "Nuevo lead checklist: Acme Corp");
 });

@@ -1,13 +1,15 @@
-/** Opciones del select "¿Qué querés resolver?" (ids estables; las etiquetas viven en el diccionario). */
-export const NEED_OPTIONS = [
-  "processes",
-  "software",
-  "ai",
-  "ai-rescue",
-  "rigi-supplier",
-  "rigi-company",
-  "other",
+/** "Where does it hurt?" del formulario de contacto (ids estables; las etiquetas viven en el diccionario). */
+export const PAIN_OPTIONS = [
+  "stuck-project",
+  "system-holding-back",
+  "process-not-scaling",
+  "cant-execute",
+  "not-sure",
 ] as const;
+export type Pain = (typeof PAIN_OPTIONS)[number];
+
+/** Landing desde la que llega el contacto (campo oculto); vacío en la home. */
+export const NEED_OPTIONS = ["ai", "ai-rescue"] as const;
 export type Need = (typeof NEED_OPTIONS)[number];
 
 export type FieldError =
@@ -70,7 +72,15 @@ type RigiBase = {
 export type SupplierLeadInput = RigiBase & { phone: string; sector: string; channel: string };
 export type CompanyLeadInput = RigiBase & { systems: string[]; goal: string };
 
-export type ContactInput = { name: string; email: string; need: string; message: string };
+export type ContactInput = {
+  name: string;
+  email: string;
+  company: string;
+  pain: string;
+  message: string;
+  /** Landing de origen (opcional). */
+  need: string;
+};
 export type ChecklistInput = { email: string; company: string };
 
 export type Errors<T> = Partial<Record<keyof T, FieldError>>;
@@ -122,14 +132,18 @@ export function validateContact(raw: Record<string, unknown>): ValidationResult<
   const data: ContactInput = {
     name: text(raw.name),
     email: text(raw.email),
-    need: text(raw.need),
+    company: text(raw.company),
+    pain: text(raw.pain),
     message: text(raw.message),
+    need: text(raw.need),
   };
   return result(data, {
     name: checkLength(data.name, { min: 2, max: 100, required: true }),
     email: checkEmail(data.email),
-    need: (NEED_OPTIONS as readonly string[]).includes(data.need) ? undefined : "choice",
-    message: checkLength(data.message, { min: 0, max: 2000, required: false }),
+    company: checkLength(data.company, { min: 2, max: 120, required: false }),
+    pain: checkChoice(data.pain, PAIN_OPTIONS),
+    message: checkLength(data.message, { min: 10, max: 2000, required: true }),
+    need: data.need ? checkChoice(data.need, NEED_OPTIONS) : undefined,
   });
 }
 
