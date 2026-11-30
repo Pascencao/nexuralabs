@@ -12,10 +12,10 @@ export default function MethodSteps({ label, steps }: { label: string; steps: St
           {i < steps.length - 1 && (
             <span
               aria-hidden="true"
-              className="absolute left-5 top-10 h-[calc(100%-0.5rem)] w-px bg-scale/30 lg:left-10 lg:top-5 lg:h-px lg:w-[calc(100%-1rem)]"
+              className="absolute left-5 top-10 h-[calc(100%-0.5rem)] w-px bg-cyan-ink/30 lg:left-10 lg:top-5 lg:h-px lg:w-[calc(100%-1rem)]"
             />
           )}
-          <span className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-scale text-sm font-bold text-white">
+          <span className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cyan-ink text-sm font-bold text-white">
             {i + 1}
           </span>
           <div className="lg:mt-5">

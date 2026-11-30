@@ -26,7 +26,7 @@ export default function FeatureList({
         <ul className="space-y-5 rounded-2xl bg-canvas p-8 shadow-card">
           {items.map((item) => (
             <li key={item} className="flex items-start gap-3">
-              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-build text-white">
+              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cyan-ink text-white">
                 <Check size={14} strokeWidth={3} aria-hidden="true" />
               </span>
               <span className="text-base text-ink/80">{item}</span>

@@ -20,7 +20,7 @@ export function FieldShell({
       </label>
       <div className="mt-1.5">{children}</div>
       {error && (
-        <p id={`${id}-error`} className="mt-1.5 text-sm font-medium text-build">
+        <p id={`${id}-error`} className="mt-1.5 text-sm font-medium text-danger">
           {error}
         </p>
       )}
@@ -32,6 +32,6 @@ export function inputClass(invalid: boolean): string {
   return [
     "block w-full rounded-lg bg-white px-3.5 py-2.5 text-base text-ink",
     "placeholder:text-muted focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/20",
-    invalid ? "border-2 border-build" : "border border-ink/20",
+    invalid ? "border-2 border-danger" : "border border-ink/20",
   ].join(" ");
 }

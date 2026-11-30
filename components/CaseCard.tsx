@@ -34,7 +34,7 @@ export default function CaseCard({
 
   return (
     <article ref={ref} className="rounded-2xl bg-canvas p-8 shadow-card sm:p-10">
-      <span className="inline-block rounded-full bg-build/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-build">
+      <span className="inline-block rounded-full bg-cyan-ink/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-cyan-ink">
         {item.tag}
       </span>
       <h3 className="mt-5 max-w-3xl text-2xl font-bold text-ink">{item.title}</h3>

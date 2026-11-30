@@ -183,7 +183,7 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: Need } = {}
       </div>
 
       {status === "error" && (
-        <p role="alert" className="text-sm font-medium text-build">
+        <p role="alert" className="text-sm font-medium text-danger">
           {f.error}
         </p>
       )}
@@ -191,7 +191,7 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: Need } = {}
       <button
         type="submit"
         disabled={sending}
-        className="inline-flex w-full items-center justify-center rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-ink-dark transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+        className="inline-flex w-full items-center justify-center rounded-full bg-cyan px-7 py-3.5 text-sm font-semibold text-ink-dark transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
       >
         {sending ? f.sending : f.submit}
       </button>

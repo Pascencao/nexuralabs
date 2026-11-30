@@ -18,7 +18,7 @@ export default function GlobalNotFound() {
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
               href="/"
-              className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-canvas transition-colors hover:bg-gold"
+              className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-canvas transition-colors hover:bg-cyan-ink"
             >
               Ir al inicio
             </a>

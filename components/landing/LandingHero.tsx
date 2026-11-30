@@ -18,7 +18,7 @@ export default function LandingHero({ copy }: { copy: LandingHeroCopy }) {
             <a
               href="#contacto"
               onClick={() => track({ name: "click_hablemos", location: "landing_hero" })}
-              className="inline-flex items-center rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-ink-dark transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink-dark"
+              className="inline-flex items-center rounded-full bg-cyan px-7 py-3.5 text-sm font-semibold text-ink-dark transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink-dark"
             >
               {copy.cta}
             </a>

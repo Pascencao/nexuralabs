@@ -56,7 +56,7 @@ export default function LegalPage({
           <div className="mt-12">
             <a
               href={ROUTES.home[locale]}
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-canvas transition-colors hover:bg-gold"
+              className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-canvas transition-colors hover:bg-cyan-ink"
             >
               {labels.backHome}
             </a>

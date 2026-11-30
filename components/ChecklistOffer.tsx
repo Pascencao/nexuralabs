@@ -144,7 +144,7 @@ export default function ChecklistOffer() {
               </div>
 
               {status === "error" && (
-                <p role="alert" className="text-sm font-medium text-build">
+                <p role="alert" className="text-sm font-medium text-danger">
                   {c.error}
                 </p>
               )}
@@ -152,7 +152,7 @@ export default function ChecklistOffer() {
               <button
                 type="submit"
                 disabled={sending}
-                className="inline-flex w-full items-center justify-center rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-canvas transition-colors hover:bg-ink-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+                className="inline-flex w-full items-center justify-center rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-canvas transition-colors hover:bg-ink-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
               >
                 {sending ? c.sending : c.submit}
               </button>

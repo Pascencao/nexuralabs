@@ -12,10 +12,12 @@ module.exports = {
         "ink-dark": "#0F1B2D",
         muted: "#5B6472",
         canvas: "#F5F6F8",
-        gold: "#AD8A52",
-        ops: "#1B4D4A",
-        build: "#8A5A2B",
-        scale: "#463A66",
+        // Marca: cyan principal y lima como acento puntual. Los "-ink" son las variantes AA para texto sobre fondo claro.
+        cyan: "#1FB2D6",
+        "cyan-ink": "#08718C",
+        lime: "#A3D63A",
+        "lime-ink": "#4D7F0E",
+        danger: "#B42318",
         // Landings RIGI (handoff "sala de control"): valores en las variables de .hub-theme (globals.css).
         hub: {
           ink: "var(--ink)",
