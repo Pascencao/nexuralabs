@@ -16,7 +16,7 @@ export default function Contact({ defaultNeed }: { defaultNeed?: Need } = {}) {
           <Kicker tone="dark" className="justify-center lg:justify-start">
             {dict.contact.kicker}
           </Kicker>
-          <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">{dict.contact.title}</h2>
+          <h2 className="mt-4 text-balance font-heading text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">{dict.contact.title}</h2>
           <p className="mx-auto mt-6 max-w-xl text-base text-white/70 lg:mx-0">{dict.contact.body}</p>
 
           <div className="mt-10 flex flex-col flex-wrap items-center justify-center gap-4 sm:flex-row lg:justify-start">

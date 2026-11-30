@@ -2,16 +2,16 @@ import type { Dictionary } from "../types";
 
 const en: Dictionary = {
   meta: {
-    homeTitle: "Nexura Labs: Operations, Software & Applied AI for Growing Companies",
+    homeTitle: "Nexura Labs: Your Tech Paladin",
     homeDescription:
-      "We fix operations, build the technology you're missing, and apply AI where it pays off.",
+      "We take on the challenges holding your business back, and stay until they work.",
     homeKeywords: [
-      "technology consulting",
-      "digital transformation",
-      "custom software development",
-      "process consulting",
-      "business growth",
-      "Latin America",
+      "technology partner",
+      "stuck software project",
+      "legacy system",
+      "process automation",
+      "AI in production",
+      "growing companies",
     ],
     privacyTitle: "Privacy Policy | Nexura Labs",
     privacyDescription: "Nexura Labs privacy policy.",
@@ -39,164 +39,189 @@ const en: Dictionary = {
   },
   jsonLd: {
     organizationDescription:
-      "Technology and growth consulting for startups and companies across Latin America: processes, custom software and scaling.",
+      "Nexura Labs takes on the technology challenges holding growing companies back: stuck projects, systems that slow the business down and improvements nobody has had the capacity to execute.",
     websiteLanguage: "en-US",
   },
   header: {
     navAria: "Main navigation",
     links: {
-      problem: "The problem",
-      services: "How we work",
-      ai: "AI, done right",
-      cases: "Work",
+      challenges: "Challenges",
+      way: "How we work",
+      mission: "Missions",
+      cases: "Mission log",
       about: "About",
       contact: "Contact",
     },
-    cta: "Let's talk",
+    cta: "Bring us a challenge",
     languageSwitcherAria: "Switch language",
   },
   hero: {
-    badge: "Technology and growth consulting",
-    titleLead: "Grow without",
-    titleHighlight: "breaking.",
-    body: "We fix how your operation runs, build the technology you're missing, and put AI to work where it actually pays off. No hype, just results you can measure.",
-    primaryCta: "Let's talk",
-    secondaryCta: "See how we use AI →",
+    eyebrow: "For leaders of growing companies",
+    title: "Your Tech Paladin.",
+    subtitle: "We take on the challenges holding your business back, and stay until they work.",
+    primaryCta: "Bring us a challenge",
+    secondaryCta: "See how we work",
   },
-  problem: {
-    kicker: "The problem",
-    title: "Growth breaks things.",
+  challenges: {
+    kicker: "Challenges we take on",
+    title: "No catalog. Just the problems that actually matter.",
+    exampleLabel: "For example",
     items: [
       {
-        name: "Processes",
-        description:
-          "The ones you set up early on can no longer handle today's volume or complexity.",
+        name: "The Hard Problems",
+        description: "What other vendors couldn't solve.",
+        example: "A project that's been stuck for months, with two vendors already behind it.",
       },
       {
-        name: "Software",
-        description: "No generic tool solves what is specific to your operation.",
+        name: "The Critical Challenges",
+        description: "What's already costing the business.",
+        example: "A system that slows down every order, every sale, every month-end close.",
       },
       {
-        name: "Structure",
-        description:
-          "The team and the way it's organized can't keep up with the pace the business demands.",
-      },
-      {
-        name: "AI",
-        description:
-          "Everyone's talking about AI. Few have it actually working. Maybe you ran a pilot that never left the demo stage, or you're not sure where to start, or whether it's worth it.",
+        name: "The Untapped Improvements",
+        description: "What you know needs doing, but nobody has the time or capacity to execute.",
+        example: "A process that worked with 20 people and breaks with 80.",
       },
     ],
   },
-  services: {
-    kicker: "How we work",
-    title: "Three lines, one goal",
-    lines: [
+  nexuraWay: {
+    kicker: "The Nexura Way",
+    title: "We don't just take requests. We take ownership.",
+    principles: [
+      { name: "Understand before solving", description: "We find the real problem before we touch a line of code." },
+      { name: "Challenge the obvious", description: "The first answer is rarely the right one. We test it." },
+      { name: "Own the outcome", description: "We answer for the result, not for the hours." },
+      { name: "Make it work", description: "Done means working in production, for real users." },
+      { name: "Never stop improving", description: "Every mission leaves the system better than we found it." },
+    ],
+  },
+  mission: {
+    kicker: "How a mission works",
+    title: "Five stages. Each one ends in something you can verify.",
+    resultLabel: "Result",
+    stages: [
       {
-        name: "Ops",
-        description:
-          "Diagnosis and redesign of processes, tool selection and implementation, team training.",
+        name: "Discover",
+        description: "We map the problem, the context and what has already been tried.",
+        result: "Problem Definition",
       },
       {
-        name: "Build",
-        description:
-          "Custom software development, for when the problem is no longer solved by an existing tool.",
+        name: "Strategize",
+        description: "We pick the path with the best odds, and say what it won't solve.",
+        result: "Solution Strategy",
       },
       {
-        name: "Scale",
-        description:
-          "The strategic layer to grow with order, or to rein in a structure that has already outgrown itself.",
+        name: "Execute",
+        description: "We build, integrate and fix. AI included, when it's the right tool.",
+        result: "Working Solution",
+      },
+      {
+        name: "Validate",
+        description: "We measure against what we agreed on, together with your team.",
+        result: "Verified Outcome",
+      },
+      {
+        name: "Evolve",
+        description: "We keep improving what works and adjust what doesn't.",
+        result: "Continuous Improvement",
       },
     ],
-    connectionNote:
-      "They are not separate boxes: Ops solves what's urgent and also works on its own, Scale almost always builds on an Ops diagnosis, and Build shows up whenever either one needs something that doesn't exist yet.",
   },
-  serviceDetail: {
-    aiBadge: "With AI",
-    ops: {
-      name: "Ops",
-      problem:
-        "You know something isn't working well, but you don't have the time or the method to stop and look at it.",
-      whatWeDo:
-        "We start by diagnosing how things get done today, find where time or money leaks out, and redesign the process before touching a single tool. Then we select or implement the right software and train the team to run it on its own.",
-      differentiators: [
-        "We start with the process: the tool comes after.",
-        "Works as a standalone project or as the foundation of a bigger Scale engagement.",
-        "The team ends up trained to operate without depending on a permanent consultant.",
-      ],
-      ai: "We map your processes and pinpoint where AI has real ROI, where simple automation is enough, and where you shouldn't touch a thing. You leave with a business case for every initiative.",
-    },
-    build: {
-      name: "Build",
-      problem:
-        "You need a platform or a system and you're not entirely sure what to ask whoever builds it for you.",
-      whatWeDo:
-        "Before writing a line of code, we review what the business actually needs to solve. The original request usually changes quite a bit once we understand the real process behind it. We design and develop custom software, integrated with what the company already uses.",
-      differentiators: [
-        "Consultative approach: we ask what's needed first, then we build.",
-        "Shows up as a continuation of an Ops or Scale engagement, or as a direct client request.",
-        "Integrates with the tools the team already uses, no new data silos.",
-      ],
-      ai: "AI agents built into your real workflows (WhatsApp, CRM, ERP, email), with human review where it matters, quality metrics and cost control from day one. In production, not in a demo.",
-    },
-    scale: {
-      name: "Scale",
-      problem:
-        "The business grew, but the structure you built for ten people creaks under fifty.",
-      whatWeDo:
-        "We work the strategic layer of growth: what needs to change in the organization, processes and technology to scale without everything turning chaotic. Often it just takes unblocking one or two key processes, identified through an Ops diagnosis.",
-      differentiators: [
-        "A full view: organization, processes and technology in the same conversation.",
-        "Built on a concrete diagnosis, not a generic growth plan.",
-        "Aimed at medium term decisions, focused on making sure the operation can take the weight.",
-      ],
-      ai: "Fractional AI leadership: we maintain, measure and improve what's running, set usage guidelines, and help your team actually adopt it.",
-    },
-  },
-  connection: {
-    kicker: "How they connect",
-    title: "Three lines, one job",
-    body: "Ops is the tactical entry point and works perfectly on its own. Scale is the strategic layer and almost always feeds off an Ops diagnosis. Build shows up as a derivation of either one, or because the client comes in directly asking for a platform.",
-    labels: { ops: "Ops", build: "Build", scale: "Scale" },
-  },
-  aiApproach: {
-    kicker: "Applied AI",
-    title: "AI, done right",
-    intro:
-      "Most AI projects fail for the same reason: they automate a process nobody understood, and nobody measures whether it worked. We start the other way around.",
-    methodLabel: "Four-step method",
+  howItStarts: {
+    kicker: "How it starts",
+    title: "No commitment until the mission is clear.",
     steps: [
       {
-        name: "Diagnose",
-        description: "We understand the process and the data before proposing anything.",
+        name: "First conversation",
+        description: "Short and free. We listen, and tell you honestly whether we can help.",
       },
       {
-        name: "Business case",
-        description: "Cost, expected savings and risk. If the numbers don't work, we'll tell you.",
+        name: "Mission Discovery",
+        description: "A formal discovery, with its own scope and budget.",
       },
       {
-        name: "Production",
-        description:
-          "We build it into your operation, with human oversight where it matters.",
+        name: "Mission Brief",
+        description: "A short, visual executive proposal with a verifiable deliverable.",
       },
-      {
-        name: "Measure",
-        description:
-          "Quality, usage and cost metrics. What isn't working gets fixed or switched off.",
-      },
+      { name: "Mission Accepted", description: "You approve the scope, the deliverable and the price." },
+      { name: "Execution", description: "We get to work, with progress you can see." },
     ],
-    comparison: {
-      caption: "Comparison between what usually happens in AI projects and how we do it",
-      headers: ["What usually happens", "How we do it"],
+    brief: {
+      tag: "Illustrative example",
+      title: "Mission Brief",
       rows: [
-        ["Starts with the tool", "Starts with the process and the business"],
-        ["Impressive demo that never ships", "Built for production from day one"],
-        ["Nobody knows if it's working", "Quality, usage and cost metrics"],
-        ["Costs that grow unchecked", "Budget and usage monitored"],
-        ["“AI for everything”", "AI only where it pays off; if it doesn't, we'll say so"],
+        { label: "Challenge", value: "Orders take three days to confirm and pile up at month-end." },
+        { label: "Objective", value: "Orders confirmed the same day." },
+        { label: "Deliverable", value: "Integrated order flow in production, with a dashboard to track it." },
+        { label: "How we verify it", value: "Average confirmation time, measured for 30 days." },
+        { label: "Out of scope", value: "Replacing the ERP." },
+      ],
+      footer: "One page. One deliverable. One way to check it.",
+    },
+  },
+  commitments: {
+    kicker: "Honest limits",
+    title: "What we commit to. What we don't.",
+    commit: {
+      title: "We commit to",
+      items: [
+        "Owning what we agreed on, and the effects of what we build.",
+        "Not improvising when we don't understand the problem. We dig until we do.",
+        "Saying so when something is beyond our capacity.",
+        "Showing up when something goes wrong.",
+        "Measuring results, not activity.",
       ],
     },
-    cta: "Got a stalled AI pilot? Let's take a look →",
+    dont: {
+      title: "We don't",
+      items: [
+        "Promise we can solve anything.",
+        "Confuse activity with results.",
+        "Sell hours.",
+        "Guarantee the commercial viability of your product.",
+        "Guarantee business outcomes that depend on factors on your side.",
+      ],
+    },
+  },
+  missionLog: {
+    kicker: "Mission log",
+    title: "Technical support that no longer waits for an expert.",
+    client: "Client in the industrial sector",
+    challengeLabel: "Challenge",
+    challenge:
+      "Technical knowledge lived in long manuals and in the heads of a few people. Every customer question waited for one of them to be free.",
+    approachLabel: "Approach",
+    approach:
+      "A WhatsApp agent that searches the manufacturer's manuals, guides the diagnosis step by step and suggests the right part. It hands off to a person when it should.",
+    outcomeLabel: "Outcome",
+  },
+  who: {
+    kicker: "Who's behind Nexura",
+    title: "One person answers for every mission.",
+    name: "Pablo Ascencao",
+    role: "Founder, Nexura Labs",
+    points: [
+      "14 years in technology, leading engineering teams through growth, rescues and launches.",
+      "At Globant I went from Web UI Developer to Tech Manager, responsible for teams of 40+ engineers.",
+      "I've worked in startups and scale-ups, where there's no one else to hand the problem to.",
+      "I design and ship AI systems in production: agents, search over internal documentation and integrations with the tools a company already uses.",
+      "Based in Rosario, Argentina. I work remotely with companies in the US and Latin America.",
+    ],
+    photoAlt: "Photo of Pablo Ascencao",
+    companiesTitle: "Companies I've worked at or with",
+    companies: [
+      "Globant",
+      "TNT",
+      "AT&T",
+      "Uniqlo",
+      "State Farm",
+      "Turner International",
+      "Warner Bros.",
+      "American Century Investments",
+      "iManage",
+      "XPO Logistics",
+      "Dell",
+    ],
   },
   cases: {
     kicker: "Work",
@@ -207,7 +232,7 @@ const en: Dictionary = {
     items: [
       {
         id: "posventa-whatsapp",
-        tag: "Build + AI · After-sales / technical support",
+        tag: "AI · After-sales / technical support",
         title: "An AI agent that diagnoses failures and suggests spare parts over WhatsApp",
         problem:
           "Technical knowledge lived in long manuals and in the heads of a few people. Every customer question depended on someone from the team being available.",
@@ -221,109 +246,63 @@ const en: Dictionary = {
       },
     ],
   },
-  about: {
-    kicker: "About me",
-    name: "Pablo Ascencao",
-    role: "Technology and digital transformation consultant",
-    points: [
-      "I have 14 years of experience in technology, engineering team leadership and digital transformation.",
-      "At Globant I went from Web UI Developer to Tech Manager, leading teams of over 40 engineers.",
-      "I've also worked with startups and scale-ups at different stages of growth.",
-      "I'm based in Rosario, Argentina, and work remotely with clients across Latin America and the US.",
-      "Beyond leading teams, I design and build production AI systems: agents, search over internal documentation (RAG), and integrations with the tools a company already uses.",
-    ],
-    photoAlt: "Photo of Pablo Ascencao",
-  },
-  companies: {
-    kicker: "Track record",
-    title: "Companies I've worked at or with",
-    names: [
-      "Globant",
-      "TNT",
-      "AT&T",
-      "Uniqlo",
-      "State Farm",
-      "Turner International",
-      "Warner Bros.",
-      "American Century Investments",
-      "iManage",
-      "XPO Logistics",
-      "Dell",
-    ],
-    moreLabel: "+ more",
-  },
-  stats: {
-    kicker: "Why Nexura Labs",
-    title: "A diagnosis before anything else.",
-    items: [
-      { value: "14", label: "years leading technology teams" },
-      { value: "40+", label: "people in the teams I led" },
-      { icon: "check", label: "Clear budget before we start" },
-      { value: "1st", label: "step is always a diagnosis, before proposing anything" },
-    ],
-  },
   faq: {
     kicker: "FAQ",
-    title: "What people usually ask",
+    title: "Before you write to us",
     items: [
       {
         q: "How much does it cost?",
-        a: "It depends on scope. The first call is free; then we run a diagnosis and give you a clear quote before any work starts.",
+        a: "It depends on the mission. The first conversation is free. Then comes a Mission Discovery, with its own scope and budget, and a Mission Brief with a fixed price before we start.",
       },
       {
-        q: "What happens to my data?",
-        a: "We work with minimum access, NDAs, and providers that don't train models on your data. We decide together which data gets used and which doesn't.",
+        q: "What if we're not the right fit?",
+        a: "We'll say so in the first conversation. We don't write proposals for the sake of it.",
       },
       {
-        q: "What if AI isn't right for us?",
-        a: "We'll tell you. Often the problem is solved by fixing the process or with simple automation, and that's part of the job too.",
+        q: "What if you can't solve it?",
+        a: "We tell you, as early as possible. If the discovery shows the problem can't be solved, or not by us, you get that answer in writing, with what we found and who could help.",
       },
       {
-        q: "Do you work outside Argentina?",
-        a: "Yes. We work remotely with companies across Latin America and the US.",
+        q: "What happens with my data?",
+        a: "We work with minimum access, confidentiality agreements and providers that don't train models on your information. We agree together on which data gets used and which doesn't.",
       },
       {
-        q: "How soon will we see results?",
-        a: "Diagnosis takes weeks, not months. We prioritize a first initiative that shows results quickly before scaling.",
+        q: "Do you work remotely?",
+        a: "Yes. We work remotely with companies in the US and Latin America, with hours that overlap with yours.",
+      },
+      {
+        q: "How long until we see results?",
+        a: "Discovery takes weeks, not months. Every Mission Brief defines a first verifiable deliverable, so you see progress early.",
       },
     ],
   },
-  rigiTeaser: {
-    kicker: "RIGI · SUPPLIERS AND COMPANIES",
-    title: "Services for the RIGI ecosystem",
-    body: "Two services built for large projects under Argentina's Large Investment Incentive Regime: one for the companies that supply them, and one for the companies that build and run them.",
-    panelTitle: "services / rigi",
-    panelTag: "2 SERVICES",
-    cta: "See RIGI services",
-  },
   contact: {
     kicker: "Contact",
-    title: "Let's talk",
-    body: "Write to me and we'll set up twenty free minutes to talk about your specific situation: what growth is breaking, or what you need to build for the next step.",
+    title: "Bring us a challenge",
+    body: "Tell us what's stuck. We'll reply within 48 business hours to set up a first conversation: short and free.",
     emailLabel: "pablo@nexuralabs.agency",
     linkedinLabel: "Nexura Labs on LinkedIn",
     form: {
       fields: {
         name: "Name",
         email: "Email",
-        need: "What do you want to solve?",
-        message: "Message",
+        company: "Company",
+        pain: "Where does it hurt?",
+        message: "What's the challenge?",
       },
       optional: "(optional)",
-      needPlaceholder: "Choose one",
-      needOptions: {
-        processes: "Fix processes",
-        software: "Build software",
-        ai: "Apply AI",
-        "ai-rescue": "Rescue an AI project",
-        "rigi-supplier": "I\'m a RIGI supplier",
-        "rigi-company": "I represent a RIGI company",
-        other: "Something else",
+      painPlaceholder: "Choose one",
+      painOptions: {
+        "stuck-project": "A project that's stuck",
+        "system-holding-back": "A system holding us back",
+        "process-not-scaling": "A process that doesn't scale",
+        "cant-execute": "Something we haven't been able to execute",
+        "not-sure": "Not sure yet",
       },
-      submit: "Send",
+      submit: "Send the challenge",
       sending: "Sending…",
-      success: "Thanks! I'll get back to you within 2 business days.",
-      error: "We couldn't send your message. Try again or email me at pablo@nexuralabs.agency.",
+      success: "Got it. We'll reply within 48 business hours.",
+      error: "We couldn't send your message. Try again or write to pablo@nexuralabs.agency.",
     },
   },
   formErrors: {
@@ -438,7 +417,30 @@ const en: Dictionary = {
         ],
         note: "It runs on WhatsApp and connects to the tools you already use.",
       },
-      method: { kicker: "Method", title: "Four steps, always measured" },
+      method: {
+        kicker: "Method",
+        title: "Four steps, always measured",
+        steps: [
+          {
+            name: "Diagnose",
+            description: "We understand the process and the data before proposing anything.",
+          },
+          {
+            name: "Business case",
+            description: "Cost, expected savings and risk. If the numbers don't work, we'll tell you.",
+          },
+          {
+            name: "Production",
+            description:
+              "We build it into your operation, with human oversight where it matters.",
+          },
+          {
+            name: "Measure",
+            description:
+              "Quality, usage and cost metrics. What isn't working gets fixed or switched off.",
+          },
+        ],
+      },
       faq: [
         {
           q: "Do my manuals need to be digitized?",

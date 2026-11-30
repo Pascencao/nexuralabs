@@ -37,7 +37,7 @@ export default function Faq({
       />
       <div className="mx-auto max-w-site px-5 sm:px-8">
         <Kicker>{faq.kicker}</Kicker>
-        <h2 className="mt-3 max-w-xl text-3xl font-bold text-ink sm:text-4xl">{faq.title}</h2>
+        <h2 className="mt-4 max-w-xl text-balance font-heading text-3xl font-extrabold tracking-tight text-ink sm:text-4xl lg:text-5xl">{faq.title}</h2>
 
         <div className="mt-12 max-w-3xl divide-y divide-ink/10 rounded-2xl bg-white shadow-card">
           {faq.items.map((item) => (

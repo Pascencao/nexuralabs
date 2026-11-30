@@ -2,16 +2,16 @@ import type { Dictionary } from "../types";
 
 const es: Dictionary = {
   meta: {
-    homeTitle: "Nexura Labs: operaciones, software e IA aplicada para pymes",
+    homeTitle: "Nexura Labs: Your Tech Paladin",
     homeDescription:
-      "Ordenamos tu operación, construimos la tecnología que falta y aplicamos IA donde rinde.",
+      "Tomamos los desafíos que frenan a tu negocio, y nos quedamos hasta que funcionan.",
     homeKeywords: [
-      "consultoría tecnológica",
-      "transformación digital",
-      "desarrollo de software a medida",
-      "consultoría de procesos",
-      "crecimiento empresarial",
-      "Latinoamérica",
+      "socio tecnológico",
+      "proyecto de software trabado",
+      "sistema heredado",
+      "automatización de procesos",
+      "IA en producción",
+      "empresas en crecimiento",
     ],
     privacyTitle: "Política de privacidad | Nexura Labs",
     privacyDescription: "Política de privacidad de Nexura Labs.",
@@ -38,168 +38,189 @@ const es: Dictionary = {
   },
   jsonLd: {
     organizationDescription:
-      "Consultoría de tecnología y crecimiento para startups y pymes de Latinoamérica: procesos, software a medida y escalamiento.",
+      "Nexura Labs toma los desafíos tecnológicos que frenan a las empresas en crecimiento: proyectos trabados, sistemas que frenan al negocio y mejoras que nadie tuvo capacidad de ejecutar.",
     websiteLanguage: "es-AR",
   },
   header: {
     navAria: "Navegación principal",
     links: {
-      problem: "El problema",
-      services: "Cómo trabajamos",
-      ai: "IA con criterio",
+      challenges: "Desafíos",
+      way: "Cómo trabajamos",
+      mission: "Misiones",
       cases: "Casos",
-      about: "Sobre mí",
+      about: "Quiénes somos",
       contact: "Contacto",
     },
-    cta: "Hablemos",
+    cta: "Traenos un desafío",
     languageSwitcherAria: "Cambiar idioma",
   },
   hero: {
-    badge: "Consultoría en tecnología y crecimiento",
-    titleLead: "Crecer sin",
-    titleHighlight: "explotar.",
-    body: "Ordenamos tu operación, construimos la tecnología que te falta y ponemos la IA a trabajar donde realmente rinde. Sin humo, con números.",
-    primaryCta: "Hablemos",
-    secondaryCta: "Ver cómo aplicamos IA →",
+    eyebrow: "Para quienes lideran empresas en crecimiento",
+    title: "Your Tech Paladin.",
+    subtitle: "Tomamos los desafíos que frenan a tu negocio, y nos quedamos hasta que funcionan.",
+    primaryCta: "Traenos un desafío",
+    secondaryCta: "Ver cómo trabajamos",
   },
-  problem: {
-    kicker: "El problema",
-    title: "Crecer rompe cosas.",
+  challenges: {
+    kicker: "Los desafíos que tomamos",
+    title: "Sin catálogo. Solo los problemas que importan.",
+    exampleLabel: "Por ejemplo",
     items: [
       {
-        name: "Procesos",
-        description:
-          "Los que armaste al principio ya no alcanzan para el volumen ni la complejidad de hoy.",
+        name: "Los problemas difíciles",
+        description: "Lo que otros proveedores no lograron resolver.",
+        example: "Un proyecto trabado hace meses, con dos proveedores que ya pasaron por él.",
       },
       {
-        name: "Software",
-        description:
-          "Ninguna herramienta genérica resuelve lo específico de tu operación.",
+        name: "Los desafíos críticos",
+        description: "Lo que ya le está costando al negocio.",
+        example: "Un sistema que frena cada pedido, cada venta, cada cierre de mes.",
       },
       {
-        name: "Estructura",
-        description:
-          "El equipo y la forma de organizarse no aguantan el ritmo que pide el negocio.",
-      },
-      {
-        name: "IA",
-        description:
-          "Todos hablan de IA. Pocos la tienen funcionando. Probaste un piloto que no pasó de la demo, o directamente no sabés por dónde empezar ni si te conviene.",
+        name: "Las mejoras pendientes",
+        description: "Lo que sabés que hay que hacer, pero nadie tiene tiempo ni capacidad para ejecutar.",
+        example: "Un proceso que funcionaba con 20 personas y no aguanta con 80.",
       },
     ],
   },
-  services: {
-    kicker: "Cómo trabajamos",
-    title: "Tres líneas, un mismo objetivo",
-    lines: [
+  nexuraWay: {
+    kicker: "The Nexura Way",
+    title: "No solo tomamos pedidos. Nos hacemos cargo.",
+    principles: [
+      { name: "Entender antes de resolver", description: "Buscamos el problema real antes de tocar una línea de código." },
+      { name: "Cuestionar lo obvio", description: "La primera respuesta casi nunca es la correcta. La ponemos a prueba." },
+      { name: "Hacernos cargo del resultado", description: "Respondemos por el resultado, no por las horas." },
+      { name: "Que funcione", description: "Terminado es funcionando en producción, con usuarios reales." },
+      { name: "Mejorar siempre", description: "Cada misión deja el sistema mejor de lo que lo encontramos." },
+    ],
+  },
+  mission: {
+    kicker: "Cómo funciona una misión",
+    title: "Cinco etapas. Cada una termina en algo que podés verificar.",
+    resultLabel: "Resultado",
+    stages: [
       {
-        name: "Ops",
-        description:
-          "Diagnóstico y rediseño de procesos, selección e implementación de herramientas, capacitación al equipo.",
+        name: "Descubrir",
+        description: "Mapeamos el problema, el contexto y lo que ya se intentó.",
+        result: "Definición del problema",
       },
       {
-        name: "Build",
-        description:
-          "Desarrollo de software a medida, para cuando el problema ya no lo resuelve una herramienta que existe.",
+        name: "Definir la estrategia",
+        description: "Elegimos el camino con más chances, y decimos qué no va a resolver.",
+        result: "Estrategia de solución",
       },
       {
-        name: "Scale",
-        description:
-          "La capa estratégica para crecer con orden, o para poner en caja una estructura que ya creció de más.",
+        name: "Ejecutar",
+        description: "Construimos, integramos y corregimos. Con IA, cuando es la herramienta correcta.",
+        result: "Solución funcionando",
+      },
+      {
+        name: "Validar",
+        description: "Medimos contra lo acordado, junto con tu equipo.",
+        result: "Resultado verificado",
+      },
+      {
+        name: "Evolucionar",
+        description: "Seguimos mejorando lo que funciona y ajustamos lo que no.",
+        result: "Mejora continua",
       },
     ],
-    connectionNote:
-      "No son compartimentos estancos: Ops resuelve lo urgente y también funciona sola, Scale casi siempre se apoya en un diagnóstico de Ops, y Build aparece cuando cualquiera de las dos necesita algo que no existe todavía.",
   },
-  serviceDetail: {
-    aiBadge: "Con IA",
-    ops: {
-      name: "Ops",
-      problem:
-        "Sabés que algo no funciona bien, pero no tenés tiempo ni método para pararte a mirarlo.",
-      whatWeDo:
-        "Diagnosticamos cómo se hacen las cosas hoy, encontramos dónde se pierde tiempo o dinero y rediseñamos el proceso antes de elegir cualquier herramienta. Después seleccionamos o implementamos el software que corresponde y capacitamos al equipo para que lo sostenga solo.",
-      differentiators: [
-        "Empezamos por el proceso: la herramienta viene después.",
-        "Funciona como proyecto puntual o como base de un trabajo más grande de Scale.",
-        "El equipo queda capacitado para operar sin depender de un consultor permanente.",
-      ],
-      ai: "Mapeamos tus procesos y detectamos dónde la IA tiene retorno real, dónde alcanza con automatizar y dónde no conviene tocar nada. Salís con un caso de negocio por iniciativa.",
-    },
-    build: {
-      name: "Build",
-      problem:
-        "Necesitás una plataforma o un sistema y no tenés del todo claro qué pedirle a quien te lo construya.",
-      whatWeDo:
-        "Antes de escribir una línea de código, revisamos qué necesita resolver el negocio. El pedido inicial suele cambiar bastante una vez que entendemos el proceso real detrás. Diseñamos y desarrollamos el software a medida, integrado con lo que ya usa la empresa.",
-      differentiators: [
-        "Postura consultiva: primero preguntamos qué hace falta, después programamos.",
-        "Aparece como continuación de un trabajo de Ops o Scale, o como pedido directo del cliente.",
-        "Se integra con las herramientas que ya usa el equipo, sin islas de datos nuevas.",
-      ],
-      ai: "Agentes que entran en tu operación (WhatsApp, CRM, ERP, email) con supervisión humana donde hace falta, métricas de calidad y control de costos desde el día uno. En producción, no en una demo.",
-    },
-    scale: {
-      name: "Scale",
-      problem:
-        "El negocio creció, pero la estructura que armaste para diez personas cruje con cincuenta.",
-      whatWeDo:
-        "Trabajamos la capa estratégica de crecimiento: qué hay que cambiar en la organización, los procesos y la tecnología para escalar sin que todo se vuelva caótico. Muchas veces alcanza con destrabar uno o dos procesos clave, identificados en un diagnóstico de Ops.",
-      differentiators: [
-        "Mirada de conjunto: organización, procesos y tecnología en la misma conversación.",
-        "Se apoya en un diagnóstico concreto, no en un plan genérico de crecimiento.",
-        "Pensado para decisiones de mediano plazo, con foco en que la operación aguante.",
-      ],
-      ai: "Liderazgo técnico de IA mensual: mantenemos, medimos y mejoramos lo que está en producción, definimos reglas de uso y acompañamos la adopción de tu equipo.",
-    },
-  },
-  connection: {
-    kicker: "Cómo se conectan",
-    title: "Tres líneas, un mismo trabajo",
-    body: "Ops es la puerta de entrada táctica y funciona perfecto sola. Scale es la capa estratégica y casi siempre se nutre de un diagnóstico de Ops. Build aparece como derivación de cualquiera de las dos, o porque el cliente llega directo pidiendo una plataforma.",
-    labels: { ops: "Ops", build: "Build", scale: "Scale" },
-  },
-  aiApproach: {
-    kicker: "IA aplicada",
-    title: "IA con criterio",
-    intro:
-      "La mayoría de los proyectos de IA fallan por lo mismo: se automatiza un proceso que nadie entendió y nadie mide si funcionó. Nosotros empezamos al revés.",
-    methodLabel: "Método en 4 pasos",
+  howItStarts: {
+    kicker: "Cómo empieza",
+    title: "Ningún compromiso hasta que la misión está clara.",
     steps: [
       {
-        name: "Diagnóstico",
-        description: "Entendemos el proceso y los datos antes de proponer nada.",
+        name: "Primera conversación",
+        description: "Breve y sin costo. Escuchamos y te decimos con honestidad si podemos ayudar.",
       },
       {
-        name: "Caso de negocio",
-        description: "Costo, ahorro esperado y riesgo. Si no cierra, te lo decimos.",
+        name: "Mission Discovery",
+        description: "Un relevamiento formal, con alcance y presupuesto propios.",
       },
       {
-        name: "Producción",
-        description:
-          "Lo construimos dentro de tu operación, con supervisión humana donde importa.",
+        name: "Mission Brief",
+        description: "Una propuesta ejecutiva, breve y visual, con un entregable verificable.",
       },
-      {
-        name: "Medición",
-        description:
-          "Métricas de calidad, uso y costo. Lo que no se mide, se ajusta o se apaga.",
-      },
+      { name: "Misión aceptada", description: "Aprobás el alcance, el entregable y el precio." },
+      { name: "Ejecución", description: "Arrancamos, con avances que podés ver." },
     ],
-    comparison: {
-      caption: "Comparación entre lo que suele pasar en proyectos de IA y cómo lo hacemos",
-      headers: ["Lo que suele pasar", "Cómo lo hacemos"],
+    brief: {
+      tag: "Ejemplo ilustrativo",
+      title: "Mission Brief",
       rows: [
-        ["Se arranca por la herramienta", "Se arranca por el proceso y el negocio"],
-        [
-          "Demo impresionante que no llega a producción",
-          "Diseñado para producción desde el día uno",
-        ],
-        ["Nadie sabe si está funcionando", "Métricas de calidad, uso y costo"],
-        ["Costos que crecen sin control", "Presupuesto y consumo monitoreados"],
-        ["“IA para todo”", "IA solo donde rinde; si no conviene, lo decimos"],
+        { label: "Desafío", value: "Los pedidos tardan tres días en confirmarse y se acumulan a fin de mes." },
+        { label: "Objetivo", value: "Pedidos confirmados en el día." },
+        { label: "Entregable", value: "Flujo de pedidos integrado y en producción, con un tablero para seguirlo." },
+        { label: "Cómo lo verificamos", value: "Tiempo promedio de confirmación, medido durante 30 días." },
+        { label: "Fuera de alcance", value: "Reemplazar el ERP." },
+      ],
+      footer: "Una página. Un entregable. Una forma de verificarlo.",
+    },
+  },
+  commitments: {
+    kicker: "Límites honestos",
+    title: "A qué nos comprometemos. A qué no.",
+    commit: {
+      title: "Nos comprometemos a",
+      items: [
+        "Hacernos cargo de lo acordado y de los efectos de lo que construimos.",
+        "No improvisar si no entendemos el problema. Investigamos hasta entenderlo.",
+        "Decirlo cuando algo excede nuestra capacidad.",
+        "Dar la cara si algo sale mal.",
+        "Medir resultados, no actividad.",
       ],
     },
-    cta: "¿Tenés un piloto de IA trabado? Lo revisamos →",
+    dont: {
+      title: "No vamos a",
+      items: [
+        "Prometer que resolvemos cualquier cosa.",
+        "Confundir actividad con resultados.",
+        "Vender horas.",
+        "Garantizar la viabilidad comercial de tu producto.",
+        "Garantizar resultados de negocio que dependen de variables de tu lado.",
+      ],
+    },
+  },
+  missionLog: {
+    kicker: "Mission log",
+    title: "Un soporte técnico que ya no espera a un experto.",
+    client: "Cliente del sector industrial",
+    challengeLabel: "Desafío",
+    challenge:
+      "El conocimiento técnico estaba en manuales extensos y en la cabeza de pocas personas. Cada consulta de un cliente esperaba a que alguna de ellas estuviera libre.",
+    approachLabel: "Enfoque",
+    approach:
+      "Un agente por WhatsApp que consulta los manuales del fabricante, guía el diagnóstico paso a paso y sugiere el repuesto correcto. Deriva a una persona cuando corresponde.",
+    outcomeLabel: "Resultado",
+  },
+  who: {
+    kicker: "Quién está detrás de Nexura",
+    title: "Una persona responde por cada misión.",
+    name: "Pablo Ascencao",
+    role: "Fundador de Nexura Labs",
+    points: [
+      "14 años en tecnología, liderando equipos de ingeniería en crecimientos, rescates y lanzamientos.",
+      "En Globant pasé de Web UI Developer a Tech Manager, a cargo de equipos de más de 40 ingenieros.",
+      "Trabajé en startups y scale-ups, donde no hay a quién pasarle el problema.",
+      "Diseño y pongo en producción sistemas de IA: agentes, búsqueda sobre documentación interna e integraciones con las herramientas que la empresa ya usa.",
+      "Vivo en Rosario, Argentina, y trabajo de forma remota con empresas de Estados Unidos y Latinoamérica.",
+    ],
+    photoAlt: "Foto de Pablo Ascencao",
+    companiesTitle: "Empresas donde trabajé o con las que colaboré",
+    companies: [
+      "Globant",
+      "TNT",
+      "AT&T",
+      "Uniqlo",
+      "State Farm",
+      "Turner International",
+      "Warner Bros.",
+      "American Century Investments",
+      "iManage",
+      "XPO Logistics",
+      "Dell",
+    ],
   },
   cases: {
     kicker: "Casos",
@@ -210,7 +231,7 @@ const es: Dictionary = {
     items: [
       {
         id: "posventa-whatsapp",
-        tag: "Build + IA · Posventa / soporte técnico",
+        tag: "IA · Posventa / soporte técnico",
         title: "Un agente que diagnostica fallas y sugiere repuestos por WhatsApp",
         problem:
           "El conocimiento técnico estaba en manuales extensos y en la cabeza de pocas personas. Cada consulta de un cliente dependía de que alguien del equipo estuviera disponible.",
@@ -224,109 +245,63 @@ const es: Dictionary = {
       },
     ],
   },
-  about: {
-    kicker: "Sobre mí",
-    name: "Pablo Ascencao",
-    role: "Consultor en tecnología y transformación digital",
-    points: [
-      "Tengo 14 años de experiencia en tecnología, liderazgo de equipos de ingeniería y transformación digital.",
-      "En Globant pasé de Web UI Developer a Tech Manager, liderando equipos de más de 40 ingenieros.",
-      "También trabajé en startups y scale-ups, en distintas etapas de crecimiento.",
-      "Vivo en Rosario, Argentina, y trabajo de forma remota con clientes de Latinoamérica y Estados Unidos.",
-      "Además de liderar equipos, diseño y construyo sistemas de IA en producción: agentes, búsqueda sobre documentación interna (RAG) e integraciones con las herramientas que la empresa ya usa.",
-    ],
-    photoAlt: "Foto de Pablo Ascencao",
-  },
-  companies: {
-    kicker: "Experiencia",
-    title: "Empresas donde trabajé o con las que colaboré",
-    names: [
-      "Globant",
-      "TNT",
-      "AT&T",
-      "Uniqlo",
-      "State Farm",
-      "Turner International",
-      "Warner Bros.",
-      "American Century Investments",
-      "iManage",
-      "XPO Logistics",
-      "Dell",
-    ],
-    moreLabel: "+ más",
-  },
-  stats: {
-    kicker: "Por qué Nexura Labs",
-    title: "Antes que nada, un diagnóstico.",
-    items: [
-      { value: "14", label: "años liderando equipos de tecnología" },
-      { value: "40+", label: "personas en los equipos que lideré" },
-      { icon: "check", label: "Presupuesto claro antes de empezar" },
-      { value: "1°", label: "paso siempre: un diagnóstico, antes de proponer nada" },
-    ],
-  },
   faq: {
     kicker: "Preguntas frecuentes",
-    title: "Lo que suelen preguntarnos",
+    title: "Antes de escribirnos",
     items: [
       {
         q: "¿Cuánto cuesta?",
-        a: "Depende del alcance. La primera charla es sin cargo; después hacemos un diagnóstico y te damos un presupuesto cerrado antes de arrancar.",
+        a: "Depende de la misión. La primera conversación es sin cargo. Después viene un Mission Discovery, con alcance y presupuesto propios, y un Mission Brief con precio cerrado antes de arrancar.",
+      },
+      {
+        q: "¿Y si no somos el fit?",
+        a: "Te lo decimos en la primera conversación. No armamos propuestas por armar.",
+      },
+      {
+        q: "¿Y si no lo pueden resolver?",
+        a: "Te lo decimos, lo antes posible. Si el relevamiento muestra que el problema no tiene solución, o que no somos los indicados, te lo damos por escrito, con lo que encontramos y quién podría ayudarte.",
       },
       {
         q: "¿Qué pasa con mis datos?",
         a: "Trabajamos con acceso mínimo, acuerdos de confidencialidad y proveedores que no entrenan modelos con tu información. Definimos juntos qué datos se usan y cuáles no.",
       },
       {
-        q: "¿Y si la IA no me conviene?",
-        a: "Te lo decimos. Muchas veces el problema se resuelve ordenando el proceso o con una automatización simple, y eso también es parte del trabajo.",
-      },
-      {
-        q: "¿Trabajan con empresas fuera de Argentina?",
-        a: "Sí. Trabajamos de forma remota con empresas de Latinoamérica y Estados Unidos.",
+        q: "¿Trabajan de forma remota?",
+        a: "Sí. Trabajamos de forma remota con empresas de Estados Unidos y Latinoamérica, en horarios que se superponen con los tuyos.",
       },
       {
         q: "¿Cuánto tarda en verse un resultado?",
-        a: "El diagnóstico lleva semanas, no meses. Priorizamos una primera iniciativa que muestre resultados rápido antes de escalar.",
+        a: "El relevamiento lleva semanas, no meses. Cada Mission Brief define un primer entregable verificable, para que veas avances temprano.",
       },
     ],
   },
-  rigiTeaser: {
-    kicker: "RIGI · PROVEEDORES Y EMPRESAS",
-    title: "Servicios para el ecosistema RIGI",
-    body: "Dos servicios pensados para los grandes proyectos del Régimen de Incentivo para Grandes Inversiones: uno para quienes les proveen bienes y servicios, y otro para las empresas que los ejecutan.",
-    panelTitle: "servicios / rigi",
-    panelTag: "2 SERVICIOS",
-    cta: "Ver servicios RIGI",
-  },
   contact: {
     kicker: "Contacto",
-    title: "Hablemos",
-    body: "Escribime y coordinamos veinte minutos sin costo para hablar de tu situación puntual: qué está rompiendo con el crecimiento, o qué necesitás construir para el próximo paso.",
+    title: "Traenos un desafío",
+    body: "Contanos qué está trabado. Te respondemos en menos de 48 horas hábiles para coordinar una primera conversación, breve y sin costo.",
     emailLabel: "pablo@nexuralabs.agency",
     linkedinLabel: "LinkedIn de Nexura Labs",
     form: {
       fields: {
         name: "Nombre",
         email: "Email",
-        need: "¿Qué querés resolver?",
-        message: "Mensaje",
+        company: "Empresa",
+        pain: "¿Dónde duele?",
+        message: "¿Cuál es el desafío?",
       },
       optional: "(opcional)",
-      needPlaceholder: "Elegí una opción",
-      needOptions: {
-        processes: "Ordenar procesos",
-        software: "Construir software",
-        ai: "Aplicar IA",
-        "ai-rescue": "Rescatar un proyecto de IA",
-        "rigi-supplier": "Soy proveedor del RIGI",
-        "rigi-company": "Represento una empresa del RIGI",
-        other: "Otro",
+      painPlaceholder: "Elegí una opción",
+      painOptions: {
+        "stuck-project": "Un proyecto trabado",
+        "system-holding-back": "Un sistema que nos frena",
+        "process-not-scaling": "Un proceso que no escala",
+        "cant-execute": "Algo que no logramos ejecutar",
+        "not-sure": "Todavía no lo sé",
       },
-      submit: "Enviar",
+      submit: "Enviar el desafío",
       sending: "Enviando…",
-      success: "¡Gracias! Te respondo en menos de 48 horas hábiles.",
-      error: "No pudimos enviar el mensaje. Probá de nuevo o escribime a pablo@nexuralabs.agency.",
+      success: "Recibido. Te respondemos en menos de 48 horas hábiles.",
+      error: "No pudimos enviar el mensaje. Probá de nuevo o escribinos a pablo@nexuralabs.agency.",
     },
   },
   formErrors: {
@@ -441,7 +416,30 @@ const es: Dictionary = {
         ],
         note: "Funciona por WhatsApp y se conecta con las herramientas que ya usás.",
       },
-      method: { kicker: "Método", title: "Cuatro pasos, siempre medidos" },
+      method: {
+        kicker: "Método",
+        title: "Cuatro pasos, siempre medidos",
+        steps: [
+          {
+            name: "Diagnóstico",
+            description: "Entendemos el proceso y los datos antes de proponer nada.",
+          },
+          {
+            name: "Caso de negocio",
+            description: "Costo, ahorro esperado y riesgo. Si no cierra, te lo decimos.",
+          },
+          {
+            name: "Producción",
+            description:
+              "Lo construimos dentro de tu operación, con supervisión humana donde importa.",
+          },
+          {
+            name: "Medición",
+            description:
+              "Métricas de calidad, uso y costo. Lo que no se mide, se ajusta o se apaga.",
+          },
+        ],
+      },
       faq: [
         {
           q: "¿Necesito tener los manuales digitalizados?",

@@ -46,6 +46,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
+        heading: ["var(--font-heading)", "Manrope", "system-ui", "sans-serif"],
         display: ["var(--font-display)", "system-ui", "sans-serif"],
         plex: ["var(--font-plex)", "system-ui", "sans-serif"],
         "plex-mono": ["var(--font-plex-mono)", "ui-monospace", "monospace"],

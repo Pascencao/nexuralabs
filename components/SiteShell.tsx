@@ -1,5 +1,5 @@
 import "@/app/globals.css";
-import { Inter } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 import JsonLd from "@/components/json-ld";
 import Analytics from "@/components/Analytics";
 import Header from "@/components/Header";
@@ -12,6 +12,14 @@ const inter = Inter({
   variable: "--font-inter",
   display: "swap",
   weight: ["400", "500", "600", "700"],
+});
+
+// Titulares: la misma familia que el wordmark del logo.
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-heading",
+  display: "swap",
+  weight: ["700", "800"],
 });
 
 export default function SiteShell({
@@ -29,7 +37,7 @@ export default function SiteShell({
           content="v5cm45amulqa7mjolp5odm6njwfaus"
         />
       </head>
-      <body className={`${inter.variable} min-h-screen bg-canvas font-sans text-ink antialiased`}>
+      <body className={`${inter.variable} ${manrope.variable} min-h-screen bg-canvas font-sans text-ink antialiased`}>
         <JsonLd locale={locale} />
         <Analytics />
         <LanguageProvider locale={locale}>

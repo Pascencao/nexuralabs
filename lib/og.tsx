@@ -42,11 +42,11 @@ export function renderOgImage(
             </div>
           ) : (
             <div style={{ display: "flex", fontSize: 72, fontWeight: 700, lineHeight: 1.05 }}>
-              {dict.hero.titleLead}&nbsp;<span style={{ color: "#AD8A52" }}>{dict.hero.titleHighlight}</span>
+              {dict.hero.title}
             </div>
           )}
           <div style={{ display: "flex", fontSize: 30, lineHeight: 1.35, color: "rgba(255,255,255,0.72)", maxWidth: 980 }}>
-            {copy?.description ?? dict.meta.homeDescription}
+            {copy?.description ?? dict.hero.subtitle}
           </div>
         </div>
       </div>

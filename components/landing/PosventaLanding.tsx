@@ -37,7 +37,7 @@ export default function PosventaLanding() {
         id="metodo"
         kicker={p.method.kicker}
         title={p.method.title}
-        steps={dict.aiApproach.steps}
+        steps={p.method.steps}
       />
       <Faq items={p.faq} />
       <ChecklistOffer />

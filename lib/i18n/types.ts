@@ -1,7 +1,7 @@
 import type {
   ContactChannel,
   FieldError,
-  Need,
+  Pain,
   SupplierSector,
   SystemOption,
 } from "@/lib/forms/validate";
@@ -35,9 +35,9 @@ export type Dictionary = {
   header: {
     navAria: string;
     links: {
-      problem: string;
-      services: string;
-      ai: string;
+      challenges: string;
+      way: string;
+      mission: string;
       cases: string;
       about: string;
       contact: string;
@@ -46,49 +46,71 @@ export type Dictionary = {
     languageSwitcherAria: string;
   };
   hero: {
-    badge: string;
-    titleLead: string;
-    titleHighlight: string;
-    body: string;
+    eyebrow: string;
+    title: string;
+    subtitle: string;
     primaryCta: string;
     secondaryCta: string;
   };
-  problem: {
+  /** Tres situaciones de compra (no servicios), cada una con un ejemplo concreto. */
+  challenges: {
     kicker: string;
     title: string;
-    items: { name: string; description: string }[];
+    exampleLabel: string;
+    items: { name: string; description: string; example: string }[];
   };
-  services: {
+  nexuraWay: {
     kicker: string;
     title: string;
-    lines: { name: string; description: string }[];
-    connectionNote: string;
+    principles: NamedItem[];
   };
-  serviceDetail: {
-    aiBadge: string;
-    ops: ServiceDetail;
-    build: ServiceDetail;
-    scale: ServiceDetail;
-  };
-  connection: {
+  /** Discover → Strategize → Execute → Validate → Evolve, con el resultado de cada etapa. */
+  mission: {
     kicker: string;
     title: string;
-    body: string;
-    labels: { ops: string; build: string; scale: string };
+    resultLabel: string;
+    stages: { name: string; description: string; result: string }[];
   };
-  aiApproach: {
+  howItStarts: {
     kicker: string;
     title: string;
-    intro: string;
-    methodLabel: string;
-    steps: { name: string; description: string }[];
-    comparison: {
-      caption: string;
-      headers: [string, string];
-      rows: [string, string][];
+    steps: NamedItem[];
+    /** Vista previa estilizada de un Mission Brief (ejemplo ilustrativo). */
+    brief: {
+      tag: string;
+      title: string;
+      rows: { label: string; value: string }[];
+      footer: string;
     };
-    cta: string;
   };
+  commitments: {
+    kicker: string;
+    title: string;
+    commit: { title: string; items: string[] };
+    dont: { title: string; items: string[] };
+  };
+  /** El caso real, contado como misión. Las cifras salen de `cases.items[0].results`. */
+  missionLog: {
+    kicker: string;
+    title: string;
+    client: string;
+    challengeLabel: string;
+    challenge: string;
+    approachLabel: string;
+    approach: string;
+    outcomeLabel: string;
+  };
+  who: {
+    kicker: string;
+    title: string;
+    name: string;
+    role: string;
+    points: string[];
+    photoAlt: string;
+    companiesTitle: string;
+    companies: string[];
+  };
+  /** Caso de la landing de posventa y de las landings de diagnóstico. */
   cases: {
     kicker: string;
     title: string;
@@ -97,39 +119,10 @@ export type Dictionary = {
     resultsLabel: string;
     items: CaseStudy[];
   };
-  about: {
-    kicker: string;
-    name: string;
-    role: string;
-    points: string[];
-    photoAlt: string;
-  };
-  companies: {
-    kicker: string;
-    title: string;
-    names: string[];
-    moreLabel: string;
-  };
-  stats: {
-    kicker: string;
-    title: string;
-    /** `icon: "check"` reemplaza al número grande cuando no hay una cifra real. */
-    items: { value?: string; icon?: "check"; label: string }[];
-  };
   faq: {
     kicker: string;
     title: string;
     items: { q: string; a: string }[];
-  };
-  /** Banda de la home que lleva a /rigi. */
-  rigiTeaser: {
-    kicker: string;
-    title: string;
-    body: string;
-    /** Cabecera del panel estilo "sala de control"; los servicios salen de landings.rigiHub. */
-    panelTitle: string;
-    panelTag: string;
-    cta: string;
   };
   contact: {
     kicker: string;
@@ -138,10 +131,10 @@ export type Dictionary = {
     emailLabel: string;
     linkedinLabel: string;
     form: {
-      fields: { name: string; email: string; need: string; message: string };
+      fields: { name: string; email: string; company: string; pain: string; message: string };
       optional: string;
-      needPlaceholder: string;
-      needOptions: Record<Need, string>;
+      painPlaceholder: string;
+      painOptions: Record<Pain, string>;
       submit: string;
       sending: string;
       success: string;
@@ -190,7 +183,7 @@ export type Dictionary = {
       hero: LandingHeroCopy;
       pain: { kicker: string; title: string; items: { name: string; description: string }[] };
       build: { kicker: string; title: string; items: string[]; note: string };
-      method: { kicker: string; title: string };
+      method: { kicker: string; title: string; steps: NamedItem[] };
       faq: { q: string; a: string }[];
     };
     rescue: {
@@ -284,14 +277,6 @@ export type Dictionary = {
     privacy: { title: string; backHome: string; lastUpdated: string };
     terms: { title: string; backHome: string; lastUpdated: string };
   };
-};
-
-export type ServiceDetail = {
-  name: string;
-  problem: string;
-  whatWeDo: string;
-  differentiators: string[];
-  ai: string;
 };
 
 export type CaseResult = {
