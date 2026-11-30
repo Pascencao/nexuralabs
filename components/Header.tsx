@@ -7,6 +7,7 @@ import { useLanguage } from "@/components/i18n/LanguageProvider";
 import type { Locale } from "@/lib/i18n/config";
 import { ROUTES, homeAnchor, isHubPath, isLandingPath } from "@/lib/i18n/routes";
 import { track } from "@/lib/analytics/track";
+import BrandLogo from "@/components/BrandLogo";
 
 export default function Header() {
   const { dict, locale, switchLocale } = useLanguage();
@@ -22,7 +23,7 @@ export default function Header() {
       <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/5 bg-canvas/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-site items-center justify-between gap-4 px-5 sm:px-8">
           <a href={ROUTES.home[locale]} className="text-lg font-bold tracking-tight text-ink">
-            NEXURA<span className="text-gold">LABS</span>
+            <BrandLogo tone="light" height={26} />
           </a>
           <div className="flex items-center gap-3 sm:gap-4">
             <LanguageToggle
@@ -33,7 +34,7 @@ export default function Header() {
             <a
               href="#contacto"
               onClick={() => track({ name: "click_hablemos", location: "header" })}
-              className="whitespace-nowrap rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-canvas transition-colors hover:bg-gold sm:px-5"
+              className="whitespace-nowrap rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-canvas transition-colors hover:bg-cyan-ink sm:px-5"
             >
               {dict.header.cta}
             </a>
@@ -58,7 +59,7 @@ export default function Header() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/5 bg-canvas/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-site items-center justify-between px-5 sm:px-8">
         <a href={homeAnchor(locale, "inicio")} className="text-lg font-bold tracking-tight text-ink">
-          NEXURA<span className="text-gold">LABS</span>
+          <BrandLogo tone="light" height={26} />
         </a>
 
         <nav aria-label={dict.header.navAria} className="hidden items-center gap-7 xl:flex">
@@ -82,7 +83,7 @@ export default function Header() {
           <a
             href={contactHref}
             onClick={() => track({ name: "click_hablemos", location: "header" })}
-            className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-canvas transition-colors hover:bg-gold"
+            className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-canvas transition-colors hover:bg-cyan-ink"
           >
             {dict.header.cta}
           </a>

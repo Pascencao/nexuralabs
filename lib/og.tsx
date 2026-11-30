@@ -1,8 +1,15 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import type { Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 
 export const ogSize = { width: 1200, height: 630 };
+
+const LOCKUP_RATIO = 308.86 / 64;
+const LOCKUP_SRC = `data:image/svg+xml;base64,${readFileSync(
+  join(process.cwd(), "public/brand/nexura-lockup-on-dark.svg"),
+).toString("base64")}`;
 
 /** Imagen OG de marca. Sin `copy` muestra el titular de la home; con `copy`, el título y la bajada dados. */
 export function renderOgImage(
@@ -26,9 +33,8 @@ export function renderOgImage(
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 34, fontWeight: 700, letterSpacing: "-0.01em" }}>
-          NEXURA<span style={{ color: "#AD8A52" }}>LABS</span>
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={LOCKUP_SRC} alt="Nexura Labs" width={Math.round(56 * LOCKUP_RATIO)} height={56} />
         <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
           {copy ? (
             <div style={{ display: "flex", fontSize: 56, fontWeight: 700, lineHeight: 1.1, maxWidth: 1040 }}>

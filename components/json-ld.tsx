@@ -16,7 +16,7 @@ export default function JsonLd({ locale }: { locale: Locale }) {
     "@id": ORGANIZATION_ID,
     name: "Nexura Labs",
     url: SITE_URL,
-    logo: absoluteUrl("/favicon.png"),
+    logo: absoluteUrl("/icon-512.png"),
     sameAs: SOCIAL_LINKS.map((l) => l.href),
     description: dict.jsonLd.organizationDescription,
   };
@@ -26,7 +26,7 @@ export default function JsonLd({ locale }: { locale: Locale }) {
     "@type": "ProfessionalService",
     name: "Nexura Labs",
     url: homeUrl,
-    image: absoluteUrl("/favicon.png"),
+    image: absoluteUrl("/icon-512.png"),
     description: dict.meta.homeDescription,
     areaServed: [
       { "@type": "Place", name: "Latin America" },

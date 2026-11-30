@@ -5,13 +5,10 @@ import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { ROUTES } from "@/lib/i18n/routes";
 import { track } from "@/lib/analytics/track";
+import BrandLogo from "@/components/BrandLogo";
 
 export function HubLogo() {
-  return (
-    <span className="font-display text-lg font-extrabold tracking-[0.02em]">
-      NEXURA<span className="text-hub-amber">LABS</span>
-    </span>
-  );
+  return <BrandLogo tone="dark" height={26} />;
 }
 
 /** Nav sticky de las landings RIGI. Bajo 720 px los links pasan a un menú desplegable. */
@@ -36,11 +33,6 @@ export default function HubNav({
           href={ROUTES.home[locale]}
           className="flex items-center gap-2.5 rounded text-hub-text no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hub-amber"
         >
-          <span aria-hidden="true" className="flex h-7 w-7 items-center justify-center rounded-lg bg-hub-amber">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A0E14" strokeWidth="2.4" strokeLinecap="round">
-              <path d="M4 18V6l16 12V6" />
-            </svg>
-          </span>
           <HubLogo />
         </a>
 

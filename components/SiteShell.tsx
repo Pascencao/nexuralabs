@@ -28,7 +28,6 @@ export default function SiteShell({
           name="facebook-domain-verification"
           content="v5cm45amulqa7mjolp5odm6njwfaus"
         />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon.png" />
       </head>
       <body className={`${inter.variable} min-h-screen bg-canvas font-sans text-ink antialiased`}>
         <JsonLd locale={locale} />

@@ -1,25 +1,15 @@
 {
   "short_name": "Nexura Labs",
-  "name": "Nexura Labs — Consultoría en tecnología y crecimiento",
-  "description": "Consultoría de tecnología y crecimiento para startups y pymes de Latinoamérica.",
+  "name": "Nexura Labs — Your Tech Paladin",
+  "description": "We take on the challenges holding your business back.",
   "icons": [
-    {
-      "src": "/favicon.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/apple-icon.png",
-      "sizes": "180x180",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ],
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "theme_color": "#0F1B2D",
-  "background_color": "#F5F6F8",
-  "lang": "es"
+  "background_color": "#0F1B2D"
 }

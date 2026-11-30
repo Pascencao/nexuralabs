@@ -24,8 +24,11 @@ export function baseMetadata(locale: Locale): Metadata {
     keywords: dict.meta.homeKeywords,
     authors: [{ name: "Nexura Labs", url: SITE_URL }],
     icons: {
-      icon: [{ url: "/favicon.png", type: "image/png" }],
-      apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+      icon: [
+        { url: "/favicon.ico", sizes: "48x48" },
+        { url: "/favicon.svg", type: "image/svg+xml" },
+      ],
+      apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
     },
     manifest: "/manifest.json",
     robots: { index: true, follow: true },
