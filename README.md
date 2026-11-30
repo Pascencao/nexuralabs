@@ -14,8 +14,9 @@ Sitio de Nexura Labs, la consultoría de tecnología y crecimiento de Pablo Asce
 - Fondo: `#F5F6F8` (canvas) / blanco
 - Texto principal: `#16233A` (ink), fondos oscuros `#0F1B2D` (ink-dark)
 - Texto secundario: `#5B6472` (muted)
-- Acento: `#AD8A52` (gold)
-- Color por línea de servicio: Ops `#1B4D4A`, Build `#8A5A2B`, Scale `#463A66`
+- Principal: cyan `#1FB2D6` sobre navy; `#08718C` (`cyan-ink`) para texto sobre fondo claro
+- Acento puntual: lima `#A3D63A` (`lime-ink` `#4D7F0E` sobre claro)
+- Logo: `public/brand` (generado con `scripts/gen-brand-logos.py`)
 
 ## Estructura del proyecto
 
@@ -29,7 +30,7 @@ Sitio de Nexura Labs, la consultoría de tecnología y crecimiento de Pablo Asce
 │   ├── global-not-found.tsx  # 404 bilingüe
 │   ├── sitemap.ts, robots.ts
 │   └── globals.css
-├── proxy.ts                  # Redirección a /en en la primera visita con navegador en inglés
+├── proxy.ts                  # Idioma según navegador (cookie manual > Accept-Language), nunca a bots
 ├── components/
 │   ├── SiteShell.tsx         # <html>, fuente, Header/Footer, JSON-LD, píxel de Meta
 │   ├── HomePage.tsx          # Orden de secciones de la home
@@ -46,8 +47,11 @@ Sitio de Nexura Labs, la consultoría de tecnología y crecimiento de Pablo Asce
 ## Idioma
 
 - Español en `/`, inglés en `/en`. Cada página nueva se agrega en `lib/i18n/routes.ts` y en los dos árboles de `app/`; además, `PAGE_TEXT` en `lib/i18n/metadata.ts` y `SETTINGS` en `app/sitemap.ts` (el compilador avisa si falta).
-- El toggle ES/EN guarda la elección en la cookie `nexuralabs-locale` y navega a la página equivalente.
-- La primera visita a una página en español con el navegador en inglés redirige a `/en` (`proxy.ts`). Si ya hay cookie, se respeta.
+- El idioma lo decide el navegador, en el servidor (`proxy.ts` → `resolveRedirect` en `lib/i18n/negotiate.ts`): cualquier variante de español ve español; cualquier otro idioma, inglés (fallback y `x-default`).
+- El selector ES/EN guarda la elección en la cookie `nexuralabs-locale`, que manda sobre la detección. La detección automática no guarda cookie.
+- Bots y previsualizadores de enlaces nunca se redirigen: cada URL de idioma es indexable tal cual.
+- Sin `Accept-Language`, el cliente decide con `navigator.languages` (`LanguageProvider`).
+- Los tests usan Node 22 (`node --test` con glob).
 
 ## Landings RIGI
 

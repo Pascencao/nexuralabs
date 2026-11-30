@@ -1,7 +1,13 @@
 "use client";
 
-import { createContext, useContext, useMemo } from "react";
-import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE, type Locale } from "@/lib/i18n/config";
+import { createContext, useContext, useEffect, useMemo } from "react";
+import {
+  LOCALE_COOKIE,
+  LOCALE_COOKIE_MAX_AGE,
+  NO_ACCEPT_LANGUAGE_COOKIE,
+  type Locale,
+} from "@/lib/i18n/config";
+import { isBot, localeFromLanguages } from "@/lib/i18n/negotiate";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { alternatePath } from "@/lib/i18n/routes";
 import type { Dictionary } from "@/lib/i18n/types";
@@ -26,6 +32,18 @@ export function LanguageProvider({
   locale: Locale;
   children: React.ReactNode;
 }) {
+  // Respaldo: solo si el servidor no pudo decidir (sin Accept-Language) y no hay elección manual.
+  useEffect(() => {
+    const cookies = document.cookie;
+    if (!cookies.includes(`${NO_ACCEPT_LANGUAGE_COOKIE}=1`)) return;
+    if (cookies.includes(`${LOCALE_COOKIE}=`) || isBot(navigator.userAgent)) return;
+    const target = localeFromLanguages(navigator.languages);
+    if (target && target !== locale) {
+      const { pathname, hash } = window.location;
+      window.location.replace(`${alternatePath(pathname, target)}${hash}`);
+    }
+  }, [locale]);
+
   const value = useMemo<LanguageContextValue>(
     () => ({
       locale,

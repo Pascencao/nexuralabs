@@ -30,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         languages: {
           es: absoluteUrl(ROUTES[key].es),
           en: absoluteUrl(ROUTES[key].en),
-          "x-default": absoluteUrl(ROUTES[key].es),
+          "x-default": absoluteUrl(ROUTES[key].en),
         },
       },
     })),

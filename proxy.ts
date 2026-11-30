@@ -1,33 +1,39 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE } from "@/lib/i18n/config";
-import { shouldRedirectToEnglish } from "@/lib/i18n/negotiate";
+import { LOCALE_COOKIE, NO_ACCEPT_LANGUAGE_COOKIE } from "@/lib/i18n/config";
+import { isBot, resolveRedirect } from "@/lib/i18n/negotiate";
 import { ROUTES, pageKeyFromPath } from "@/lib/i18n/routes";
 
 /**
- * Primera visita a una página en español con el navegador en inglés → versión en inglés.
- * La cookie de idioma (toggle o esta misma redirección) desactiva la redirección.
- * Los bots y previsualizadores de enlaces (WhatsApp, LinkedIn, Slack, etc.) nunca se redirigen.
+ * El idioma lo decide el navegador, en el servidor (sin parpadeo):
+ * - Elección manual (cookie del selector ES/EN) → manda siempre.
+ * - Si no, Accept-Language: cualquier variante de español → español; cualquier otro idioma → inglés.
+ * - Bots y previsualizadores de enlaces nunca se redirigen: cada URL de idioma es indexable tal cual.
+ * La detección automática no guarda cookie, así que cambiar el idioma del navegador cambia el resultado.
  */
 export function proxy(request: NextRequest) {
   const match = pageKeyFromPath(request.nextUrl.pathname);
+  if (!match) return NextResponse.next();
 
-  const redirect = shouldRedirectToEnglish({
-    isSpanishPage: match?.locale === "es",
-    cookieLocale: request.cookies.get(LOCALE_COOKIE)?.value,
-    acceptLanguage: request.headers.get("accept-language"),
-    userAgent: request.headers.get("user-agent"),
-  });
-  if (!match || !redirect) return NextResponse.next();
+  const cookieLocale = request.cookies.get(LOCALE_COOKIE)?.value;
+  const acceptLanguage = request.headers.get("accept-language");
+  const userAgent = request.headers.get("user-agent");
 
-  const url = request.nextUrl.clone();
-  url.pathname = ROUTES[match.key].en;
+  const target = resolveRedirect({ pageLocale: match.locale, cookieLocale, acceptLanguage, userAgent });
 
-  const response = NextResponse.redirect(url, 307);
-  response.cookies.set(LOCALE_COOKIE, "en", {
-    path: "/",
-    maxAge: LOCALE_COOKIE_MAX_AGE,
-    sameSite: "lax",
-  });
+  if (target) {
+    const url = request.nextUrl.clone();
+    url.pathname = ROUTES[match.key][target];
+    const response = NextResponse.redirect(url, 307);
+    response.headers.set("Cache-Control", "private, no-store");
+    response.headers.set("Vary", "Accept-Language, Cookie");
+    return response;
+  }
+
+  const response = NextResponse.next();
+  // Sin Accept-Language (raro en navegadores reales): el cliente decide con navigator.languages.
+  if (!acceptLanguage && !cookieLocale && !isBot(userAgent)) {
+    response.cookies.set(NO_ACCEPT_LANGUAGE_COOKIE, "1", { path: "/", sameSite: "lax" });
+  }
   return response;
 }
 

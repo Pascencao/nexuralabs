@@ -72,7 +72,7 @@ export function buildMetadata(key: PageKey, locale: Locale): Metadata {
       languages: {
         es: ROUTES[key].es,
         en: ROUTES[key].en,
-        "x-default": ROUTES[key].es,
+        "x-default": ROUTES[key].en,
       },
     },
     openGraph: {
