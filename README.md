@@ -1,6 +1,6 @@
 # Nexura Labs
 
-Sitio de Nexura Labs, la consultoría de tecnología y crecimiento de Pablo Ascencao. Construida con Next.js (App Router) y TailwindCSS, bilingüe (ES en `/`, EN en `/en`).
+Sitio de Nexura Labs, "Your Tech Paladin": tomamos los desafíos que frenan a una empresa y nos quedamos hasta que funcionan. Construida con Next.js (App Router) y TailwindCSS, bilingüe (ES en `/`, EN en `/en`).
 
 ## Tecnologías
 
@@ -33,7 +33,7 @@ Sitio de Nexura Labs, la consultoría de tecnología y crecimiento de Pablo Asce
 ├── proxy.ts                  # Idioma según navegador (cookie manual > Accept-Language), nunca a bots
 ├── components/
 │   ├── SiteShell.tsx         # <html>, fuente, Header/Footer, JSON-LD, píxel de Meta
-│   ├── HomePage.tsx          # Orden de secciones de la home
+│   ├── HomePage.tsx          # Orden de secciones de la home (components/home/*)
 │   ├── i18n/LanguageProvider.tsx  # { locale, dict, switchLocale }
 │   └── …secciones
 └── lib/i18n/
@@ -86,6 +86,7 @@ npm start        # servir build de producción
 - `/api/contact` (formulario de contacto) y `/api/checklist` (checklist descargable) envían emails con [Resend](https://resend.com).
 - Variables de entorno (ver `.env.example`): `RESEND_API_KEY` (obligatoria en producción), `MAIL_FROM`, `MAIL_TO`.
 - En desarrollo, sin `RESEND_API_KEY`, los emails se imprimen en la consola del servidor en vez de enviarse.
+- El formulario de contacto pide nombre, email, empresa (opcional), "Where does it hurt?" y el desafío en texto libre. Las landings de IA mandan además `need` (oculto) para saber de dónde vino.
 - Anti-spam: campo honeypot `website` y rechazo de envíos en menos de 2 segundos (`lib/forms/spam.ts`).
 - Las landings hub (`/rigi-proveedores`, `/rigi-empresas`, `/transformacion-digital`) usan el mismo `/api/contact`: mandan el campo `origen` y las UTM (`utm_source`, `utm_medium`, `utm_campaign`) de la URL, y el servidor valida con `validateSupplierLead` (proveedores y transformación digital) / `validateCompanyLead`. `/rigi-proveedores` y `/transformacion-digital` comparten el componente `DiagnosticLanding`; solo cambian los textos.
 
@@ -105,8 +106,8 @@ npm run build:checklist   # regenera public/downloads/checklist-ia-{es,en}.pdf
 
 | Evento GA4 | Parámetros | Píxel (estándar) | Cuándo |
 |---|---|---|---|
-| `click_hablemos` | `location` (`header`, `hero`, `landing_hero`) | `Contact` | Clic en cualquier "Hablemos" |
-| `form_submit` | `need` | `Lead` | Envío exitoso del formulario de contacto |
+| `click_hablemos` | `location` (`header`, `hero`, `landing_hero`) | `Contact` | Clic en el CTA principal ("Bring us a challenge" / "Traenos un desafío") |
+| `form_submit` | `need` (landing de origen o, en la home, la opción de "Where does it hurt?") | `Lead` | Envío exitoso del formulario de contacto |
 | `download_checklist` | — | `CompleteRegistration` | Envío exitoso del checklist |
 | `view_case` | `case_id` | `ViewContent` | Card de un caso visible al 50 % (una vez por carga) |
 | `view_landing` | `landing` (`rigi`, `rigi-proveedores`, `rigi-empresas`, `transformacion-digital`) | `ViewContent` | Carga de una landing hub |
