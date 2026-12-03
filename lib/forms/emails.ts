@@ -31,6 +31,7 @@ export function checklistPdfPath(locale: Locale): string {
 
 /** Etiquetas en español para los avisos internos (Pablo los lee siempre en español). */
 const NEED_LABEL_ES: Record<string, string> = {
+  "embedded-engineering": "Ingeniería embebida",
   processes: "Ordenar procesos",
   software: "Construir software",
   ai: "Aplicar IA",

@@ -16,10 +16,10 @@ const validContact = {
   message: "Queremos ordenar la posventa.",
 };
 
-test("NEED_OPTIONS lista las 7 opciones en orden", () => {
+test("NEED_OPTIONS lista las 8 opciones en orden", () => {
   assert.deepEqual(
     [...NEED_OPTIONS],
-    ["processes", "software", "ai", "ai-rescue", "rigi-supplier", "rigi-company", "other"],
+    ["embedded-engineering", "processes", "software", "ai", "ai-rescue", "rigi-supplier", "rigi-company", "other"],
   );
 });
 

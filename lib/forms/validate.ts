@@ -1,5 +1,6 @@
 /** Opciones del select "¿Qué querés resolver?" (ids estables; las etiquetas viven en el diccionario). */
 export const NEED_OPTIONS = [
+  "embedded-engineering",
   "processes",
   "software",
   "ai",

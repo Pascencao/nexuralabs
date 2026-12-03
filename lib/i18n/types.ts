@@ -7,6 +7,17 @@ import type {
 } from "@/lib/forms/validate";
 
 export type Dictionary = {
+  embeddedHome: {
+    hero: { eyebrow: string; title: string; body: string; primary: string; secondary: string; signature: string };
+    challenge: { kicker: string; title: string; body: string; items: { title: string; body: string }[] };
+    model: { kicker: string; title: string; body: string; parties: { label: string; title: string; body: string; bullets: string[] }[] };
+    capabilities: { kicker: string; title: string; body: string; items: { title: string; body: string }[] };
+    process: { kicker: string; title: string; body: string; steps: { title: string; body: string }[] };
+    why: { kicker: string; title: string; body: string; points: string[]; configurations: { title: string; body: string }[] };
+    about: { title: string; body: string };
+    close: { kicker: string; title: string; body: string };
+    signature: string;
+  };
   meta: {
     homeTitle: string;
     homeDescription: string;

@@ -1,35 +1,7 @@
-import Hero from "@/components/Hero";
-import ProblemSection from "@/components/ProblemSection";
-import ServiceLines from "@/components/ServiceLines";
-import ServiceDetails from "@/components/ServiceDetails";
-import ConnectionDiagram from "@/components/ConnectionDiagram";
-import AiApproach from "@/components/AiApproach";
-import CaseStudies from "@/components/CaseStudies";
-import ChecklistOffer from "@/components/ChecklistOffer";
-import RigiTeaser from "@/components/RigiTeaser";
-import About from "@/components/About";
-import Companies from "@/components/Companies";
-import Stats from "@/components/Stats";
-import Faq from "@/components/Faq";
-import Contact from "@/components/Contact";
+import EmbeddedHomePage from "@/components/EmbeddedHomePage";
+import { getDictionary } from "@/lib/i18n/dictionaries";
+import type { Locale } from "@/lib/i18n/config";
 
-export default function HomePage() {
-  return (
-    <>
-      <Hero />
-      <RigiTeaser />
-      <ProblemSection />
-      <ServiceLines />
-      <ServiceDetails />
-      <ConnectionDiagram />
-      <AiApproach />
-      <CaseStudies />
-      <ChecklistOffer />
-      <About />
-      <Companies />
-      <Stats />
-      <Faq />
-      <Contact />
-    </>
-  );
+export default function HomePage({ locale }: { locale: Locale }) {
+  return <EmbeddedHomePage dict={getDictionary(locale)} />;
 }

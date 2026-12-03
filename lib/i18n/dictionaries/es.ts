@@ -1,17 +1,90 @@
 import type { Dictionary } from "../types";
 
 const es: Dictionary = {
+  embeddedHome: {
+    hero: {
+      eyebrow: "Socio de ingeniería embebida · Estados Unidos y Norteamérica",
+      title: "Talento de ingeniería senior. Integrado en tu negocio.",
+      body: "Ingenieros Forward Deployed con experiencia que se integran a tu organización, entienden tu entorno técnico y ayudan a concretar las iniciativas importantes, con el liderazgo y acompañamiento continuo de Nexura.",
+      primary: "Hablemos",
+      secondary: "Cómo funciona el modelo",
+      signature: "Talento senior. Contexto de negocio. Responsabilidad técnica.",
+    },
+    challenge: {
+      kicker: "La brecha de capacidad",
+      title: "Tu equipo no siempre necesita más personas. Necesita la capacidad de ingeniería adecuada.",
+      body: "Cuando la entrega se demora, sumar otro traspaso o una contratación temporal puede agregar coordinación. El apoyo de ingeniería con experiencia debe integrarse a la forma en que tu equipo ya trabaja.",
+      items: [
+        { title: "Se demoran iniciativas críticas", body: "Los proyectos importantes pierden tiempo entre prioridades que compiten y capacidad limitada." },
+        { title: "Falta experiencia senior", body: "Arquitectura, integración y decisiones técnicas recaen sobre las mismas pocas personas." },
+        { title: "La complejidad frena la entrega", body: "Los sistemas heredados, la deuda técnica y las herramientas desconectadas dificultan el cambio." },
+        { title: "La hoja de ruta superó al equipo", body: "Las prioridades del negocio avanzan más rápido que la capacidad de ingeniería." },
+      ],
+    },
+    model: {
+      kicker: "El modelo de trabajo",
+      title: "Integrado en tu equipo. Acompañado por Nexura.",
+      body: "Las prioridades siguen siendo tuyas. El ingeniero trabaja en tu entorno, con el respaldo profesional y la guía técnica de Nexura durante toda la colaboración.",
+      parties: [
+        { label: "01 · TU ORGANIZACIÓN", title: "Vos definís el rumbo", body: "Compartís el contexto del negocio y las prioridades técnicas. Tu equipo guía las decisiones de producto y la planificación diaria.", bullets: ["Contexto de negocio", "Dirección de producto", "Colaboración diaria"] },
+        { label: "02 · INGENIERO INTEGRADO", title: "El trabajo avanza", body: "Un ingeniero senior se suma a tus flujos, aprende tus sistemas y comunica el progreso mientras trabaja con tu equipo.", bullets: ["Integrado al equipo", "Trabaja en tus herramientas y repositorio", "Ejecuta e identifica mejoras"] },
+        { label: "03 · NEXURA", title: "El acompañamiento continúa", body: "Nexura conserva la responsabilidad por la gestión profesional, la guía técnica, el seguimiento de calidad y la continuidad.", bullets: ["Gestión profesional", "Guía técnica", "Calidad y continuidad"] },
+      ],
+    },
+    capabilities: {
+      kicker: "Capacidades de ingeniería embebida",
+      title: "Las capacidades de ingeniería que tu negocio necesita.",
+      body: "Ajustamos las capacidades al contexto y a las prioridades, y las aportamos con ingenieros que trabajan junto a tu equipo.",
+      items: [
+        { title: "Ingeniería de software", body: "Construir, extender y mantener el software del que depende tu negocio." },
+        { title: "Integración de sistemas", body: "Conectar plataformas y flujos para que la información llegue adonde hace falta." },
+        { title: "Arquitectura y liderazgo técnico", body: "Tomar decisiones técnicas sólidas y dar dirección al trabajo complejo." },
+        { title: "Cloud y plataformas", body: "Mejorar las plataformas y bases que hacen posible una entrega confiable." },
+        { title: "Automatización e IA", body: "Aplicar automatización e IA cuando responden a una necesidad concreta." },
+        { title: "Ciberseguridad", body: "Incorporar criterios de seguridad en las decisiones y la implementación técnica." },
+      ],
+    },
+    process: {
+      kicker: "Cómo trabajamos",
+      title: "Un enfoque estructurado. Una colaboración flexible.",
+      body: "Primero entendemos la necesidad y luego adaptamos la colaboración a tu equipo y tus prioridades.",
+      steps: [
+        { title: "Descubrir", body: "Entendemos el negocio, los sistemas, el equipo y los desafíos actuales." },
+        { title: "Seleccionar", body: "Identificamos el perfil senior adecuado para el trabajo y el contexto." },
+        { title: "Integrar", body: "Sumamos al ingeniero a tus herramientas, flujos y canales de comunicación." },
+        { title: "Ejecutar", body: "Colaboramos, construimos, resolvemos y comunicamos el avance continuamente." },
+        { title: "Evolucionar", body: "Revisamos el progreso, identificamos mejoras y adaptamos la colaboración." },
+      ],
+    },
+    why: {
+      kicker: "Por qué Nexura",
+      title: "Más que un ingeniero. Un socio que lo acompaña.",
+      body: "Conservás la dirección técnica y de negocio, y sumás ejecución senior con apoyo constante para quien hace el trabajo.",
+      points: ["Perfiles senior elegidos según tu contexto", "Comprensión del negocio antes de ejecutar", "Comunicación proactiva con tu equipo", "Gestión profesional y seguimiento de Nexura", "Guía técnica y estándares de calidad", "Continuidad y transferencia de conocimiento", "Dedicación y duración flexibles"],
+      configurations: [
+        { title: "FDE integrado", body: "Un ingeniero senior integrado a tu equipo." },
+        { title: "Líder técnico integrado", body: "Una referencia técnica con experiencia para arquitectura y decisiones de ingeniería." },
+        { title: "Equipo de ingeniería integrado", body: "Varios ingenieros coordinados y acompañados por Nexura." },
+      ],
+    },
+    about: {
+      title: "Un socio de ingeniería basado en la experiencia, la responsabilidad y la resolución práctica.",
+      body: "14 años en tecnología y liderazgo de ingeniería, incluidos equipos de más de 40 ingenieros en Globant y trabajo con startups y empresas en crecimiento.",
+    },
+    close: { kicker: "Empecemos a conversar", title: "Hagamos avanzar tus desafíos de ingeniería.", body: "Contanos dónde necesita más capacidad de ingeniería tu equipo. Te ayudamos a entender cuál es la mejor forma de encararlo." },
+    signature: "Soluciones tecnológicas que crecen con vos.",
+  },
   meta: {
-    homeTitle: "Nexura Labs: operaciones, software e IA aplicada para pymes",
+    homeTitle: "Nexura Labs | Socio de ingeniería embebida",
     homeDescription:
-      "Ordenamos tu operación, construimos la tecnología que falta y aplicamos IA donde rinde.",
+      "Ingenieros Forward Deployed senior integrados a tu negocio. Ampliá tus capacidades de ingeniería con talento experimentado, liderazgo técnico y acompañamiento continuo de Nexura Labs.",
     homeKeywords: [
-      "consultoría tecnológica",
-      "transformación digital",
-      "desarrollo de software a medida",
-      "consultoría de procesos",
-      "crecimiento empresarial",
-      "Latinoamérica",
+      "socio de ingeniería embebida",
+      "Forward Deployed Engineers",
+      "ingenieros de software senior",
+      "equipos de ingeniería embebidos",
+      "liderazgo de ingeniería",
+      "integración de sistemas",
     ],
     privacyTitle: "Política de privacidad | Nexura Labs",
     privacyDescription: "Política de privacidad de Nexura Labs.",
@@ -38,17 +111,17 @@ const es: Dictionary = {
   },
   jsonLd: {
     organizationDescription:
-      "Consultoría de tecnología y crecimiento para startups y pymes de Latinoamérica: procesos, software a medida y escalamiento.",
+      "Socio de ingeniería embebida que integra ingenieros Forward Deployed senior en los equipos del cliente, con liderazgo técnico y acompañamiento continuo.",
     websiteLanguage: "es-AR",
   },
   header: {
     navAria: "Navegación principal",
     links: {
-      problem: "El problema",
-      services: "Cómo trabajamos",
-      ai: "IA con criterio",
-      cases: "Casos",
-      about: "Sobre mí",
+      problem: "Por qué integrar",
+      services: "Capacidades",
+      ai: "El modelo",
+      cases: "Cómo funciona",
+      about: "Sobre Nexura",
       contact: "Contacto",
     },
     cta: "Hablemos",
@@ -300,9 +373,9 @@ const es: Dictionary = {
     cta: "Ver servicios RIGI",
   },
   contact: {
-    kicker: "Contacto",
-    title: "Hablemos",
-    body: "Escribime y coordinamos veinte minutos sin costo para hablar de tu situación puntual: qué está rompiendo con el crecimiento, o qué necesitás construir para el próximo paso.",
+    kicker: "Hablemos",
+    title: "Hagamos avanzar tus desafíos de ingeniería.",
+    body: "Contanos dónde necesita más capacidad de ingeniería tu equipo. Te ayudamos a entender cuál es la mejor forma de encararlo.",
     emailLabel: "pablo@nexuralabs.agency",
     linkedinLabel: "LinkedIn de Nexura Labs",
     form: {
@@ -315,6 +388,7 @@ const es: Dictionary = {
       optional: "(opcional)",
       needPlaceholder: "Elegí una opción",
       needOptions: {
+        "embedded-engineering": "Ingeniería embebida",
         processes: "Ordenar procesos",
         software: "Construir software",
         ai: "Aplicar IA",

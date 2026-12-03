@@ -1,17 +1,90 @@
 import type { Dictionary } from "../types";
 
 const en: Dictionary = {
+  embeddedHome: {
+    hero: {
+      eyebrow: "Embedded Engineering Partner · United States & North America",
+      title: "Senior Engineering Talent. Embedded in Your Business.",
+      body: "Experienced Forward Deployed Engineers who integrate into your organization, understand your technical environment, and help deliver the initiatives that matter — backed by Nexura's ongoing engineering leadership and support.",
+      primary: "Let's talk",
+      secondary: "How our model works",
+      signature: "Senior talent. Business context. Engineering ownership.",
+    },
+    challenge: {
+      kicker: "The capacity gap",
+      title: "Your team doesn't always need more people. It needs the right engineering capability.",
+      body: "When delivery slows, another handoff or short-term hire can add more coordination. Experienced engineering support should fit the way your team already works.",
+      items: [
+        { title: "Critical work is slipping", body: "Important initiatives keep losing time to competing priorities and limited capacity." },
+        { title: "Senior expertise is stretched", body: "Architecture, integration and technical decisions compete for the same few people." },
+        { title: "Complexity is slowing delivery", body: "Legacy systems, technical debt and disconnected tools make change harder." },
+        { title: "The roadmap outgrew the team", body: "Business priorities are moving faster than your engineering bandwidth." },
+      ],
+    },
+    model: {
+      kicker: "The engagement model",
+      title: "Embedded in your team. Supported by Nexura.",
+      body: "Your priorities stay with you. Your engineer works in your environment, with Nexura providing the professional support and technical guidance behind the engagement.",
+      parties: [
+        { label: "01 · YOUR ORGANIZATION", title: "You set the direction", body: "Share the business context and technical priorities. Your team guides product decisions and day-to-day planning.", bullets: ["Business context", "Product direction", "Daily collaboration"] },
+        { label: "02 · EMBEDDED ENGINEER", title: "Work moves forward", body: "A senior engineer joins your workflows, learns your systems and communicates progress while delivering alongside your team.", bullets: ["Integrated into your team", "Works in your tools and repository", "Executes and spots improvements"] },
+        { label: "03 · NEXURA", title: "Support stays in place", body: "Nexura remains accountable for professional management, technical guidance, quality follow-up and continuity.", bullets: ["Professional management", "Technical guidance", "Quality and continuity"] },
+      ],
+    },
+    capabilities: {
+      kicker: "Embedded engineering capabilities",
+      title: "The engineering capabilities your business needs.",
+      body: "Capability is matched to your context and priorities, then delivered through engineers working alongside your team.",
+      items: [
+        { title: "Software Engineering", body: "Build, extend and maintain the software your business depends on." },
+        { title: "Systems Integration", body: "Connect platforms and workflows so information moves where it needs to." },
+        { title: "Architecture & Technical Leadership", body: "Make sound technical decisions and give complex work a clear direction." },
+        { title: "Cloud & Platform Engineering", body: "Improve the platforms and foundations behind reliable delivery." },
+        { title: "Automation & AI", body: "Apply automation and AI where they support a real business need." },
+        { title: "Cybersecurity", body: "Bring security considerations into engineering decisions and implementation." },
+      ],
+    },
+    process: {
+      kicker: "How we work",
+      title: "A structured approach. A flexible engagement.",
+      body: "We align on the need first, then shape the engagement around your team and priorities.",
+      steps: [
+        { title: "Discover", body: "Understand your business, systems, team and current challenges." },
+        { title: "Match", body: "Identify the senior engineering profile that fits the work and context." },
+        { title: "Onboard", body: "Integrate the engineer into your tools, workflows and communication." },
+        { title: "Execute", body: "Collaborate, build, solve and communicate progress continuously." },
+        { title: "Evolve", body: "Review progress, identify improvements and adapt the engagement." },
+      ],
+    },
+    why: {
+      kicker: "Why Nexura",
+      title: "More than an engineer. A partner behind the engineer.",
+      body: "You retain technical and business direction while adding senior execution with consistent support around the person doing the work.",
+      points: ["Senior engineering profiles selected for your context", "Business understanding before technical execution", "Proactive communication with your team", "Nexura-led professional management and follow-up", "Technical guidance and quality standards", "Continuity and knowledge sharing", "Flexible dedication and engagement duration"],
+      configurations: [
+        { title: "Embedded FDE", body: "A senior engineer integrated into your team." },
+        { title: "Embedded Technical Lead", body: "An experienced technical reference for architecture and engineering decisions." },
+        { title: "Embedded Engineering Team", body: "Multiple engineers coordinated and supported by Nexura." },
+      ],
+    },
+    about: {
+      title: "Engineering partnership built around experience, ownership and practical problem solving.",
+      body: "14 years in technology and engineering leadership, including leading teams of more than 40 engineers at Globant and working with startups and growing companies.",
+    },
+    close: { kicker: "Start a conversation", title: "Let's move your engineering challenges forward.", body: "Tell us where your team needs more engineering capability. We'll help you understand the right way to approach it." },
+    signature: "Tech Solutions that Grow with You.",
+  },
   meta: {
-    homeTitle: "Nexura Labs: Operations, Software & Applied AI for Growing Companies",
+    homeTitle: "Nexura Labs | Embedded Engineering Partner",
     homeDescription:
-      "We fix operations, build the technology you're missing, and apply AI where it pays off.",
+      "Senior Forward Deployed Engineers integrated into your business. Extend your engineering capabilities with experienced talent, technical leadership and ongoing support from Nexura Labs.",
     homeKeywords: [
-      "technology consulting",
-      "digital transformation",
-      "custom software development",
-      "process consulting",
-      "business growth",
-      "Latin America",
+      "Embedded Engineering Partner",
+      "Forward Deployed Engineers",
+      "Senior Software Engineers",
+      "Embedded Engineering Teams",
+      "Engineering Leadership",
+      "Systems Integration",
     ],
     privacyTitle: "Privacy Policy | Nexura Labs",
     privacyDescription: "Nexura Labs privacy policy.",
@@ -39,17 +112,17 @@ const en: Dictionary = {
   },
   jsonLd: {
     organizationDescription:
-      "Technology and growth consulting for startups and companies across Latin America: processes, custom software and scaling.",
+      "An embedded engineering partner providing senior Forward Deployed Engineers integrated into client teams, with technical leadership and ongoing support.",
     websiteLanguage: "en-US",
   },
   header: {
     navAria: "Main navigation",
     links: {
-      problem: "The problem",
-      services: "How we work",
-      ai: "AI, done right",
-      cases: "Work",
-      about: "About",
+      problem: "Why embed",
+      services: "Capabilities",
+      ai: "Our model",
+      cases: "How it works",
+      about: "About Nexura",
       contact: "Contact",
     },
     cta: "Let's talk",
@@ -297,9 +370,9 @@ const en: Dictionary = {
     cta: "See RIGI services",
   },
   contact: {
-    kicker: "Contact",
-    title: "Let's talk",
-    body: "Write to me and we'll set up twenty free minutes to talk about your specific situation: what growth is breaking, or what you need to build for the next step.",
+    kicker: "Let's talk",
+    title: "Let's move your engineering challenges forward.",
+    body: "Tell us where your team needs more engineering capability. We'll help you understand the right way to approach it.",
     emailLabel: "pablo@nexuralabs.agency",
     linkedinLabel: "Nexura Labs on LinkedIn",
     form: {
@@ -312,6 +385,7 @@ const en: Dictionary = {
       optional: "(optional)",
       needPlaceholder: "Choose one",
       needOptions: {
+        "embedded-engineering": "Embedded engineering support",
         processes: "Fix processes",
         software: "Build software",
         ai: "Apply AI",
